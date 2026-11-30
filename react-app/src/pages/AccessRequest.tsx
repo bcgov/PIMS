@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useMemo } from 'react';
 import pendingImage from '@/assets/images/pending.svg';
 import { Box, Button, Grid, Paper, Tooltip, Typography, useTheme } from '@mui/material';
 import AutocompleteFormField from '@/components/form/AutocompleteFormField';
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import { FormProvider, useForm } from 'react-hook-form';
 import {
   accessPendingBlurb,

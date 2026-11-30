@@ -6,7 +6,7 @@ import errorImage from '@/assets/images/error.svg';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import CloseIcon from '@mui/icons-material/Close';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import usePimsApi from '@/hooks/usePimsApi';
 import { useNavigate } from 'react-router-dom';
 import { LoadingButton } from '@mui/lab';
