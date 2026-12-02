@@ -41,7 +41,7 @@ const usePimsUser = () => {
     refreshData,
     isLoading,
     hasOneOfRoles,
-  };
+  } as IPimsUser;
 };
 
 export default usePimsUser;

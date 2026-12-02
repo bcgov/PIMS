@@ -1,10 +1,8 @@
-import usePimsUser, { IPimsUser as PimsUser } from '@/hooks/usePimsUser';
+import usePimsUser, { IPimsUser } from '@/hooks/usePimsUser';
 import { CircularProgress } from '@mui/material';
 import React, { createContext } from 'react';
-export interface PimsUserState {
-  pimsUser: PimsUser;
-}
-export const UserContext = createContext<PimsUserState | undefined>(undefined);
+
+export const UserContext = createContext<IPimsUser | undefined>(undefined);
 
 /**
  * Provides access to user data about the logged in user.

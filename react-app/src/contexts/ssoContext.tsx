@@ -16,14 +16,14 @@ const REFRESH_BUFFER_SECONDS = 30;
 const MIN_REFRESH_DELAY_MS = 5000;
 const RETRY_DELAY_MS = 10000;
 
-export interface SSOState {
+interface SSOState {
   accessToken?: string;
   idToken?: string;
   user?: SSOUser;
   expiresAt?: number;
 }
 
-export interface SSOContextValue {
+interface SSOContextValue {
   state: SSOState;
   user?: SSOUser;
   isAuthenticated: boolean;

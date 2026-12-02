@@ -1,3 +1,8 @@
+/**
+ * @interface
+ * @description Provides context across the application for the current user and their SSO details.
+ * Data from SSO is decoded and normalized into this format in utilities/auth/jwt.ts normalizeUser.
+ */
 export interface SSOUser {
   preferred_username: string;
   guid?: string;

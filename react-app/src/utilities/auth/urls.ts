@@ -1,5 +1,11 @@
 import { getConfig } from '@/constants/config';
 
+/**
+ * @interface
+ * @description Used within getLoginURL to provide optional information on 
+ *   - idpHint: bypasses login screen and loads the B.C. Gov keycloak SSO page
+ *   - postLoginRedirectURL: where to redirect the flow after the login process is completed
+ */
 export interface LoginURLOptions {
   idpHint?: string;
   postLoginRedirectURL?: string;
