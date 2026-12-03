@@ -3,7 +3,7 @@ import { Box, Typography } from '@mui/material';
 import propertyVector from '@/assets/images/PIMS_logo.svg';
 import { landingPageBottomText, landingPageTopText } from '@/constants/strings';
 import { Navigate } from 'react-router-dom';
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 
 const Landing = () => {
   return (

@@ -13,7 +13,7 @@ import {
   MenuItem,
 } from '@mui/material';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import { Roles } from '@/constants/roles';
 import { UserContext } from '@/contexts/userContext';
 import { BannerContext } from '@/contexts/bannerContext';
@@ -150,7 +150,7 @@ const Header: React.FC<HeaderProps> = (props) => {
                             navigate(
                               '/admin/agencies?page=0&pageSize=100&columnSortName=Name&columnSortValue=asc',
                             );
-                            setAnchorEl(undefined);
+                            setAnchorEl(null);
                           }}
                         >
                           Agencies
@@ -160,7 +160,7 @@ const Header: React.FC<HeaderProps> = (props) => {
                             navigate(
                               '/admin/adminAreas?columnSortName=Name&columnSortValue=asc&page=0&pageSize=100',
                             );
-                            setAnchorEl(undefined);
+                            setAnchorEl(null);
                           }}
                         >
                           Administrative Areas
@@ -168,7 +168,7 @@ const Header: React.FC<HeaderProps> = (props) => {
                         <MenuItem
                           onClick={() => {
                             navigate('/admin/bulk');
-                            setAnchorEl(undefined);
+                            setAnchorEl(null);
                           }}
                         >
                           Bulk Upload

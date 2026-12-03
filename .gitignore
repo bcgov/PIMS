@@ -37,3 +37,7 @@ tools/propertyCheck/data/*
 
 # docker volumes
 database/postgres
+
+# Visual Studio Code settings
+# remove the following line if development team wants standard settings
+.vscode
