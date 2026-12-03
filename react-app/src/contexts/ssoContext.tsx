@@ -21,7 +21,7 @@ const RETRY_DELAY_MS = 10000;
  * @interface
  * @description used within this file to set and get the current users state from SSO
  */
-interface SSOState {
+export interface SSOState {
   accessToken?: string;
   idToken?: string;
   user?: SSOUser;
@@ -32,7 +32,7 @@ interface SSOState {
  * Detailed information on the current user and their specific SSO session
  * Used with SSOContext calls
  */
-interface SSOContextValue {
+export interface SSOContextValue {
   state: SSOState;
   user?: SSOUser;
   isAuthenticated: boolean;
