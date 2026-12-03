@@ -11,11 +11,16 @@ import {
   storeRefreshExpiry,
 } from '@/utilities/auth/tokens';
 
-// Refresh this long before the access token expires.
+// Consts to aid in refreshing token - before the access token expires.
 const REFRESH_BUFFER_SECONDS = 30;
+const MS_TO_SECONDS = 1000;
 const MIN_REFRESH_DELAY_MS = 5000;
 const RETRY_DELAY_MS = 10000;
 
+/**
+ * @interface
+ * @description used within this file to set and get the current users state from SSO
+ */
 interface SSOState {
   accessToken?: string;
   idToken?: string;
@@ -23,6 +28,10 @@ interface SSOState {
   expiresAt?: number;
 }
 
+/**
+ * Detailed information on the current user and their specific SSO session
+ * Used with SSOContext calls 
+ */
 interface SSOContextValue {
   state: SSOState;
   user?: SSOUser;
@@ -64,19 +73,20 @@ export const SSOProvider: React.FC<React.PropsWithChildren> = ({ children }) => 
     }
     try {
       const tokens = await requestNewTokens();
-      if (!tokens) {
+      if (!tokens || !tokens.access_token || !tokens.id_token || !tokens.expires_in) {
         endSession();
         return false;
       }
+
       setState({
         accessToken: tokens.access_token,
         idToken: tokens.id_token,
         user: normalizeUser(decodeJWT(tokens.access_token)) ?? undefined,
-        expiresAt: Date.now() + tokens.expires_in * 10,
+        expiresAt: Date.now() + tokens.expires_in * MS_TO_SECONDS,
       });
       refreshTimer.current = setTimeout(
         refreshTokens,
-        Math.max((tokens.expires_in - REFRESH_BUFFER_SECONDS) * 1000, MIN_REFRESH_DELAY_MS),
+        Math.max((tokens.expires_in - REFRESH_BUFFER_SECONDS) * MS_TO_SECONDS, MIN_REFRESH_DELAY_MS),
       );
       return true;
     } catch (error) {
