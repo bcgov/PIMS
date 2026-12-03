@@ -46,6 +46,8 @@ const Router = () => {
   const auth = useContext(UserContext);
   const { goToFromStateOrSetRoute } = useHistoryAwareNavigate();
 
+  console.log("I just want to trigger the workflow");
+
   // Reusable piece to show map on many routes
   const showMap = () => (
     <BaseLayout>
