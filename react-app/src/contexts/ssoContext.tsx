@@ -30,7 +30,7 @@ interface SSOState {
 
 /**
  * Detailed information on the current user and their specific SSO session
- * Used with SSOContext calls 
+ * Used with SSOContext calls
  */
 interface SSOContextValue {
   state: SSOState;
@@ -86,7 +86,10 @@ export const SSOProvider: React.FC<React.PropsWithChildren> = ({ children }) => 
       });
       refreshTimer.current = setTimeout(
         refreshTokens,
-        Math.max((tokens.expires_in - REFRESH_BUFFER_SECONDS) * MS_TO_SECONDS, MIN_REFRESH_DELAY_MS),
+        Math.max(
+          (tokens.expires_in - REFRESH_BUFFER_SECONDS) * MS_TO_SECONDS,
+          MIN_REFRESH_DELAY_MS,
+        ),
       );
       return true;
     } catch (error) {
