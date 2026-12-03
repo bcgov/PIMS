@@ -13,6 +13,5 @@ export interface SSOUser {
   email?: string;
   identity_provider?: string;
   client_roles: string[];
-  hasRoles: (roles: string[], options?: { requireAllRoles?: boolean }) => boolean;
   originalData?: Record<string, unknown>;
 }

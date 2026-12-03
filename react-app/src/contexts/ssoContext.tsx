@@ -41,7 +41,6 @@ export interface SSOContextValue {
   logout: () => void;
   refreshTokens: () => Promise<boolean>;
   getAuthorizationHeaderValue: () => string;
-  hasRoles: SSOUser['hasRoles'];
 }
 
 export const SSOContext = createContext<SSOContextValue | undefined>(undefined);
@@ -133,11 +132,6 @@ export const SSOProvider: React.FC<React.PropsWithChildren> = ({ children }) => 
     [state.accessToken],
   );
 
-  const hasRoles: SSOUser['hasRoles'] = useCallback(
-    (roles, options) => state.user?.hasRoles(roles, options) ?? false,
-    [state.user],
-  );
-
   const value = useMemo(
     () => ({
       state,
@@ -148,9 +142,8 @@ export const SSOProvider: React.FC<React.PropsWithChildren> = ({ children }) => 
       logout,
       refreshTokens,
       getAuthorizationHeaderValue,
-      hasRoles,
     }),
-    [state, isLoggingIn, login, logout, refreshTokens, getAuthorizationHeaderValue, hasRoles],
+    [state, isLoggingIn, login, logout, refreshTokens, getAuthorizationHeaderValue],
   );
 
   return <SSOContext.Provider value={value}>{children}</SSOContext.Provider>;

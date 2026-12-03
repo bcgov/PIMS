@@ -42,7 +42,7 @@ export const normalizeUser = (payload: Record<string, any> | null): SSOUser | nu
   const client_roles: string[] = Array.isArray(payload.client_roles) ? payload.client_roles : [];
 
   return {
-    preferred_username: payload.preferred_username,
+    preferred_username: payload.preferred_username && claims ? payload.preferred_username : null,
     guid: claims ? payload[claims.guid] : undefined,
     username: claims ? payload[claims.username] : undefined,
     display_name: payload.display_name ?? payload.name,
@@ -51,12 +51,6 @@ export const normalizeUser = (payload: Record<string, any> | null): SSOUser | nu
     email: payload.email,
     identity_provider: payload.identity_provider,
     client_roles,
-    hasRoles: (roles, options) => {
-      if (!roles?.length) return false;
-      return options?.requireAllRoles
-        ? roles.every((role) => client_roles.includes(role))
-        : roles.some((role) => client_roles.includes(role));
-    },
     originalData: payload,
   };
 };

@@ -2,7 +2,8 @@ import { useContext } from 'react';
 import { SSOContext } from '@/contexts/ssoContext';
 
 /**
- * Access the SSO session: authenticated user, token, login/logout and role checks.
+ * Access the SSO session: authenticated user, token, and login/logout. 
+ * For role checks use useAuthUser.
  * Must be used within an SSOProvider.
  */
 const useSSO = () => {
