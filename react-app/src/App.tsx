@@ -34,8 +34,6 @@ import useHistoryAwareNavigate from './hooks/useHistoryAwareNavigate';
 import { useSSO } from '@bcgov/citz-imb-sso-react';
 import BannerContextProvider from '@/contexts/bannerContext';
 
-// change to react file to trigger workflow
-
 /**
  * Renders the main router component for the application.
  * Manages navigation and authentication for different routes.
@@ -47,6 +45,8 @@ const Router = () => {
   const sso = useSSO();
   const auth = useContext(UserContext);
   const { goToFromStateOrSetRoute } = useHistoryAwareNavigate();
+
+  console.log("I just want to trigger the workflow");
 
   // Reusable piece to show map on many routes
   const showMap = () => (
