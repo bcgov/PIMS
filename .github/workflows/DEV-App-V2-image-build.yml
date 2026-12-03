@@ -8,7 +8,10 @@ on:
     paths:
       - 'react-app/**' # Triggers on changes to files in the frontend/ directory.  
     
+
 jobs:
+  permissions:
+    content: write
   # Job to build, tag, and push the APP image
   PIMS-APP-Build-Tag-Push:
     environment: dev
