@@ -34,6 +34,8 @@ import useHistoryAwareNavigate from './hooks/useHistoryAwareNavigate';
 import { useSSO } from '@bcgov/citz-imb-sso-react';
 import BannerContextProvider from '@/contexts/bannerContext';
 
+// change to react file to trigger workflow
+
 /**
  * Renders the main router component for the application.
  * Manages navigation and authentication for different routes.
