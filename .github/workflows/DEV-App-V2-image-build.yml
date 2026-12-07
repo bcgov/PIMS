@@ -5,11 +5,12 @@ on:
   permissions:
     contents: write
   pull_request:
-    types: [opened, synchronize, ready_for_review, edited] # Triggered by opened or changed pull requests.
+    types: [opened, synchronize, ready_for_review] # Triggered by opened or changed pull requests.
     branches: [main]
     
     paths:
-      - 'react-app/**' # Triggers on changes to files in the frontend/ directory.  
+      - 'react-app/**' # Triggers on changes to files in the frontend/ directory.
+      - '.github/workflows/DEV-app-V2-image-build.yml'
     
 jobs:
   # Job to build, tag, and push the APP image
