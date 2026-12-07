@@ -2,11 +2,12 @@
 name: React APP - Image Build on PR
 
 on:
+  permissions:
+    content: write
   pull_request:
     types: [opened, synchronize, ready_for_review, edited] # Triggered by opened or changed pull requests.
     branches: [main]
-    permissions:
-      content: write
+    
     paths:
       - 'react-app/**' # Triggers on changes to files in the frontend/ directory.  
     
