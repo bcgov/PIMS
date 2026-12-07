@@ -3,7 +3,7 @@ name: React APP - Image Build on PR
 
 on:
   pull_request:
-    types: [opened, synchronize, ready_for_review] # Triggered by opened or changed pull requests.
+    types: [opened, synchronize, ready_for_review, edited] # Triggered by opened or changed pull requests.
     branches: [main]
     paths:
       - 'react-app/**' # Triggers on changes to files in the frontend/ directory.  
