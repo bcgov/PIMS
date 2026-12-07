@@ -5,6 +5,8 @@ on:
   pull_request:
     types: [opened, synchronize, ready_for_review, edited] # Triggered by opened or changed pull requests.
     branches: [main]
+    permissions:
+      content: write
     paths:
       - 'react-app/**' # Triggers on changes to files in the frontend/ directory.  
     
@@ -41,8 +43,6 @@ jobs:
     needs: [PIMS-APP-Build-Tag-Push]
     name: Update table in wiki
     runs-on: ubuntu-latest
-    permissions:
-      content: write
     env:
       GH_TOKEN: ${{ github.token }}
       
