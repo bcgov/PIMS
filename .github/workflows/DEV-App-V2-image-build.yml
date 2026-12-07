@@ -2,8 +2,6 @@
 name: React APP - Image Build on PR
 
 on:
-  permissions:
-    contents: write
   pull_request:
     types: [opened, synchronize, ready_for_review] # Triggered by opened or changed pull requests.
     branches: [main]
@@ -45,6 +43,8 @@ jobs:
     needs: [PIMS-APP-Build-Tag-Push]
     name: Update table in wiki
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       
