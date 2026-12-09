@@ -506,8 +506,8 @@ export const NetBookValue = (props: INetBookValue) => {
     if (String(inputValue) == '' || inputValue == null) {
       return true;
     }
-    const inputYear = parseInt(inputValue);
-    if (isNaN(inputYear)) {
+    const inputYear = Number.parseInt(inputValue);
+    if (Number.isNaN(inputYear)) {
       return 'Invalid input.';
     }
 
@@ -614,8 +614,8 @@ export const AssessedValue = (props: IAssessedValue) => {
     if (String(inputValue) == '' || inputValue == null) {
       return true;
     }
-    const inputYear = parseInt(inputValue);
-    if (isNaN(inputYear)) {
+    const inputYear = Number.parseInt(inputValue);
+    if (Number.isNaN(inputYear)) {
       return 'Invalid input.';
     }
     if (otherYears.includes(Number(inputValue))) {

@@ -49,7 +49,7 @@ const LtsaDetails = (props: LtsaDetailsProps) => {
             <GridColumnPair
               leftValue={'Sales History'}
               rightValue={formatMoney(
-                parseInt(ltsaData?.order.orderedProduct.fieldedData.tombstone.marketValueAmount),
+                Number.parseInt(ltsaData?.order.orderedProduct.fieldedData.tombstone.marketValueAmount),
               )}
               alignment="start"
             />

@@ -10,7 +10,7 @@ interface IOwnershipRowProps {
 const LtsaOwnershipTable = (props: IOwnershipRowProps) => {
   const { rows } = props;
   const getPercentage = (numerator: string, denominator: string) => {
-    const value = (parseInt(numerator) / parseInt(denominator)) * 100;
+    const value = (Number.parseInt(numerator) / Number.parseInt(denominator)) * 100;
     // If it's a whole number, just return it. Otherwise, crop to 2 decimal places
     return value % 1 === 0 ? value : value.toFixed(2);
   };

@@ -89,7 +89,7 @@ export const parseIntOrNull = (int: string | number) => {
   if (typeof int === 'number') {
     return int;
   }
-  return int.length > 0 ? parseInt(int) : null;
+  return int.length > 0 ? Number.parseInt(int) : null;
 };
 
 export const parseFloatOrNull = (flt: string | number) => {

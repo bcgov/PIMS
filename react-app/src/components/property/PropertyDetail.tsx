@@ -42,8 +42,8 @@ const PropertyDetail = (props: IPropertyDetail) => {
   const params = useParams();
   const { pimsUser } = useContext(UserContext);
   const { getLookupValueById } = useContext(LookupContext);
-  const parcelId = isNaN(Number(params.parcelId)) ? null : Number(params.parcelId);
-  const buildingId = isNaN(Number(params.buildingId)) ? null : Number(params.buildingId);
+  const parcelId = Number.isNaN(Number(params.parcelId)) ? null : Number(params.parcelId);
+  const buildingId = Number.isNaN(Number(params.buildingId)) ? null : Number(params.buildingId);
   const api = usePimsApi();
   const deletionBroadcastChannel = useMemo(() => new BroadcastChannel('property'), []);
   const [linkedProjects, setLinkedProjects] = useState<any[]>([]);
