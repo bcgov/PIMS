@@ -192,13 +192,13 @@ def check_rows_pid(rows):
                 in_shape = shape[0]
                 shapes.append(in_shape)
 
-        for count, ele in enumerate(shapes):
+        for i, ele in enumerate(shapes):
             parcel_polygon = Polygon(ele)
             parcel_polygon = parcel_polygon.buffer(COORD_BUFFER)
 
             if parcel_polygon.contains(point):
                 continue
-            if count >= len(shapes) -1:
+            if i >= len(shapes) -1:
                 temp_row.append("Point not in parcel")
                 problem_rows.append(temp_row)
                 continue
