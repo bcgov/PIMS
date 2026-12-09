@@ -3,7 +3,7 @@ import React from 'react';
 
 export const dateFormatter = (input: any) => {
   const asDate = new Date(input);
-  if (!isFinite(asDate.getTime())) {
+  if (!Number.isFinite(asDate.getTime())) {
     return 'Invalid Date';
   }
   return input
