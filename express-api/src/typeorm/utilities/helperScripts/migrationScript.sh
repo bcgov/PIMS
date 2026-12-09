@@ -1,5 +1,5 @@
 # Check if arguments were forgotten.
-if [ $# -eq 0 ]
+if [[ $# -eq 0 ]]
 then
   echo "
   No arguments detected. Valid commands are as follows: 
@@ -17,7 +17,7 @@ NC='\033[0m' # No Color
 # If the recommended name argument was missing, run commands with default name.
 function missing_name {
   echo "${RED}WARNING: Missing argument for migration name.${NC} Using default name 'migration'.";
-  if [ $1 = "create" ]
+  if [[ $1 = "create" ]]
   then
     npm run typeorm -- migration:$1 ./src/typeorm/migrations/migration
   else
@@ -29,14 +29,14 @@ function missing_name {
 # Switch statement decides migration action.
 case $1 in
   "create") 
-    if [ -z "$2"]
+    if [[ -z "$2" ]]
     then
       missing_name $1
     fi
     npm run typeorm -- migration:create ./src/typeorm/migrations/$2
     ;;
   "generate")
-    if [ -z "$2"]
+    if [[ -z "$2" ]]
     then
       missing_name $1
     fi
