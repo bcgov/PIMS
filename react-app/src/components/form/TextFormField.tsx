@@ -27,8 +27,8 @@ const TextFormField = (props: TextFormFieldProps) => {
         return (
           <TextField
             onBlur={(event) => {
-              if (numeric && parseFloat(event.currentTarget.value)) {
-                setValue(name, parseFloat(event.currentTarget.value));
+              if (numeric && Number.parseFloat(event.currentTarget.value)) {
+                setValue(name, Number.parseFloat(event.currentTarget.value));
               }
               if (isPid) {
                 setValue(name, event.target.value.replace(/-/g, ''));

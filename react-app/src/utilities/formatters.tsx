@@ -96,7 +96,7 @@ export const parseFloatOrNull = (flt: string | number) => {
   if (typeof flt === 'number') {
     return flt;
   }
-  return flt.length > 0 ? parseFloat(flt) : null;
+  return flt.length > 0 ? Number.parseFloat(flt) : null;
 };
 
 export const zeroPadPID = (pid: number | string): string => {

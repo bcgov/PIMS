@@ -462,7 +462,7 @@ export const BuildingInformationForm = (props: IBuildingInformationForm) => {
                 if (!/^(0|[1-9]\d*)?(\.\d+)?(?<=\d)$/.test(value)) {
                   return 'This value is a percentage and must be a number greater than or equal to 0.';
                 }
-                const parsedValue = parseFloat(value);
+                const parsedValue = Number.parseFloat(value);
                 if (parsedValue < 0 || parsedValue > 100) {
                   return 'Tenancy value must be between 0 - 100';
                 }
