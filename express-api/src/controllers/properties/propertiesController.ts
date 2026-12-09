@@ -46,9 +46,9 @@ export const getPropertiesFuzzySearch = async (req: Request, res: Response) => {
  */
 export const getLinkedProjects = async (req: Request, res: Response) => {
   const buildingId = req.query.buildingId
-    ? parseInt(req.query.buildingId as string, 10)
+    ? Number.parseInt(req.query.buildingId as string, 10)
     : undefined;
-  const parcelId = req.query.parcelId ? parseInt(req.query.parcelId as string, 10) : undefined;
+  const parcelId = req.query.parcelId ? Number.parseInt(req.query.parcelId as string, 10) : undefined;
 
   const linkedProjects = await propertyServices.findLinkedProjectsForProperty(buildingId, parcelId);
 

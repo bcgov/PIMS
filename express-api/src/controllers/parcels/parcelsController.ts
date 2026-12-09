@@ -17,7 +17,7 @@ import { exposedProjectStatuses } from '@/constants/projectStatus';
  */
 export const getParcel = async (req: Request, res: Response) => {
   const parcelId = Number(req.params.parcelId);
-  if (isNaN(parcelId)) {
+  if (Number.isNaN(parcelId)) {
     return res.status(400).send('Parcel ID was invalid.');
   }
 
@@ -63,7 +63,7 @@ export const getParcel = async (req: Request, res: Response) => {
  */
 export const updateParcel = async (req: Request, res: Response) => {
   const parcelId = Number(req.params.parcelId);
-  if (isNaN(parcelId) || parcelId !== req.body.Id) {
+  if (Number.isNaN(parcelId) || parcelId !== req.body.Id) {
     return res.status(400).send('Parcel ID was invalid or mismatched with body.');
   }
   const user = req.pimsUser;
@@ -83,7 +83,7 @@ export const updateParcel = async (req: Request, res: Response) => {
  */
 export const deleteParcel = async (req: Request, res: Response) => {
   const parcelId = Number(req.params.parcelId);
-  if (isNaN(parcelId)) {
+  if (Number.isNaN(parcelId)) {
     return res.status(400).send('Parcel ID was invalid.');
   }
   const delResult = await parcelServices.deleteParcelById(parcelId, req.pimsUser);

@@ -478,8 +478,8 @@ describe('getProjectNotificationsInQueue', () => {
 describe('cancelProjectNotifications', () => {
   it('should return a count of successful and failed cancellations', async () => {
     const result = await notificationServices.cancelProjectNotifications(faker.number.int());
-    expect(isNaN(result.succeeded)).toBe(false);
-    expect(isNaN(result.failed)).toBe(false);
+    expect(Number.isNaN(result.succeeded)).toBe(false);
+    expect(Number.isNaN(result.failed)).toBe(false);
   });
 });
 describe('generateProjectWatchNotifications', () => {

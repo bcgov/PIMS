@@ -343,7 +343,7 @@ export const PropertyAssessedValueEditDialog = (props: IPropertyAssessedValueEdi
         ...evaluation,
         BuildingId: (evaluation as BuildingEvaluation).BuildingId,
         ParcelId: (evaluation as ParcelEvaluation).ParcelId,
-        Value: parseFloat(String(evaluation.Value)),
+        Value: Number.parseFloat(String(evaluation.Value)),
         EvaluationKeyId: 0,
         Year: evaluation.Year,
       }));
@@ -475,7 +475,7 @@ export const PropertyNetBookValueEditDialog = (props: IPropertyNetBookValueEditD
         ...fiscal,
         BuildingId: propertyType === 'Building' ? initialValues.Id : undefined,
         ParcelId: propertyType === 'Parcel' ? initialValues.Id : undefined,
-        Value: parseFloat(String(fiscal.Value)),
+        Value: Number.parseFloat(String(fiscal.Value)),
         FiscalKeyId: 0,
         FiscalYear: Number(fiscal.FiscalYear),
         EffectiveDate: fiscal.EffectiveDate,

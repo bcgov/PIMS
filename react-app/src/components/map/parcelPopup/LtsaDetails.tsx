@@ -49,7 +49,7 @@ const LtsaDetails = (props: LtsaDetailsProps) => {
             <GridColumnPair
               leftValue={'Sales History'}
               rightValue={formatMoney(
-                parseInt(ltsaData?.order.orderedProduct.fieldedData.tombstone.marketValueAmount),
+                Number.parseInt(ltsaData?.order.orderedProduct.fieldedData.tombstone.marketValueAmount),
               )}
               alignment="start"
             />
@@ -87,7 +87,7 @@ const LtsaDetails = (props: LtsaDetailsProps) => {
               <Grid item container xs={12} key={index}>
                 <Grid item xs={2}>
                   <Typography variant="smallTable">
-                    {`${((parseFloat(group.interestFractionNumerator) / parseFloat(group.interestFractionDenominator)) * 100).toFixed(2)}%`}{' '}
+                    {`${((Number.parseFloat(group.interestFractionNumerator) / Number.parseFloat(group.interestFractionDenominator)) * 100).toFixed(2)}%`}{' '}
                   </Typography>
                 </Grid>
                 <Grid item xs={10} container>

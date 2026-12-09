@@ -3,7 +3,7 @@ import React from 'react';
 
 export const dateFormatter = (input: any) => {
   const asDate = new Date(input);
-  if (!isFinite(asDate.getTime())) {
+  if (!Number.isFinite(asDate.getTime())) {
     return 'Invalid Date';
   }
   return input
@@ -89,14 +89,14 @@ export const parseIntOrNull = (int: string | number) => {
   if (typeof int === 'number') {
     return int;
   }
-  return int.length > 0 ? parseInt(int) : null;
+  return int.length > 0 ? Number.parseInt(int) : null;
 };
 
 export const parseFloatOrNull = (flt: string | number) => {
   if (typeof flt === 'number') {
     return flt;
   }
-  return flt.length > 0 ? parseFloat(flt) : null;
+  return flt.length > 0 ? Number.parseFloat(flt) : null;
 };
 
 export const zeroPadPID = (pid: number | string): string => {
