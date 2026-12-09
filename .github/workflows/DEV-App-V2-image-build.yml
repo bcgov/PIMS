@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - 'react-app/**' # Triggers on changes to files in the frontend/ directory. 
-      - '.github/workflows/DEV-app-V2-image-build.yml' # Triggers on changes to itself.
+      - '.github/workflows/DEV-App-V2-image-build.yml' # Triggers on changes to itself.
     
 jobs:
   # Job to build, tag, and push the APP image

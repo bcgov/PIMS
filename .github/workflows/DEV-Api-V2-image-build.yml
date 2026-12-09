@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - 'express-api/**' # Triggers on changes to files in the express-api/ directory.
-      - '.github/workflows/DEV-api-V2-image-build.yml' # Triggers on changes to itself.
+      - '.github/workflows/DEV-Api-V2-image-build.yml' # Triggers on changes to itself.
 
 jobs:
   PIMS-API-V2-Build-Tag-Push:

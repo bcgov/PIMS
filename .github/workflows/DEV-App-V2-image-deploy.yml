@@ -8,7 +8,7 @@ on:
       branches: [main]
       paths:
         - 'react-app/**' # Triggers on changes to files in the frontend/ directory.
-        - '.github/workflows/DEV-app-V2-image-deploy.yml' # Triggers on changes to itself.
+        - '.github/workflows/DEV-App-V2-image-deploy.yml' # Triggers on changes to itself.
   workflow_dispatch:
     inputs:
       image_tag:
