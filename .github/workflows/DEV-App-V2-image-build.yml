@@ -6,7 +6,8 @@ on:
     types: [opened, synchronize, ready_for_review] # Triggered by opened or changed pull requests.
     branches: [main]
     paths:
-      - 'react-app/**' # Triggers on changes to files in the frontend/ directory.  
+      - 'react-app/**' # Triggers on changes to files in the frontend/ directory. 
+      - '.github/workflows/DEV-App-V2-image-build.yml' # Triggers on changes to itself.
     
 jobs:
   # Job to build, tag, and push the APP image
@@ -41,6 +42,8 @@ jobs:
     needs: [PIMS-APP-Build-Tag-Push]
     name: Update table in wiki
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       
