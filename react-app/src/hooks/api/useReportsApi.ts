@@ -1,4 +1,4 @@
-import { SSOUser } from '@bcgov/citz-imb-sso-react';
+import { SSOUser } from '@/interfaces/ISSOUser';
 import { FetchResponse, IFetch } from '../useFetch';
 
 export interface ErrorReport {

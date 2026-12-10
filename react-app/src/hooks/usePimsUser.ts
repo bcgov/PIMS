@@ -1,4 +1,4 @@
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import usePimsApi from './usePimsApi';
 import useDataLoader from './useDataLoader';
 import { User } from './api/useUsersApi';
@@ -41,7 +41,7 @@ const usePimsUser = () => {
     refreshData,
     isLoading,
     hasOneOfRoles,
-  };
+  } as IPimsUser;
 };
 
 export default usePimsUser;

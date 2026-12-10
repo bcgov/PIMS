@@ -1,7 +1,7 @@
 import { LookupAll } from '@/hooks/api/useLookupApi';
 import useDataLoader from '@/hooks/useDataLoader';
 import usePimsApi from '@/hooks/usePimsApi';
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import { CircularProgress } from '@mui/material';
 import React, { createContext, useCallback, useMemo } from 'react';
 

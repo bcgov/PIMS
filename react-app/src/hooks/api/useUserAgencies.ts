@@ -5,7 +5,7 @@ import useDataLoader from '../useDataLoader';
 import { UserContext } from '@/contexts/userContext';
 import usePimsApi from '../usePimsApi';
 import useAgencyOptions from '../useAgencyOptions';
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import { LookupContext } from '@/contexts/lookupContext';
 
 /**
