@@ -2,8 +2,9 @@ name: 'Pull Request Labeler'
 on:
   pull_request_target:
     types: [opened, synchronize, reopened]
-  paths:
-    - '.github/workflows/pr-labeller.yml'
+  pull_request:
+    paths:
+      - '.github/workflows/pr-labeller.yml'
 
 jobs:
   triage:
