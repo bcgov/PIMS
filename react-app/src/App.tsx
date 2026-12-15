@@ -31,7 +31,7 @@ import ParcelMap from '@/components/map/ParcelMap';
 import LookupContextProvider from '@/contexts/lookupContext';
 import BulkUpload from './pages/BulkUpload';
 import useHistoryAwareNavigate from './hooks/useHistoryAwareNavigate';
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import BannerContextProvider from '@/contexts/bannerContext';
 
 /**
@@ -70,8 +70,8 @@ const Router = () => {
         index
         element={
           sso.isAuthenticated &&
-          auth.pimsUser?.data?.Status === 'Active' &&
-          auth.pimsUser?.data?.RoleId ? (
+          auth?.pimsUser?.data?.Status === 'Active' &&
+          auth?.pimsUser?.data?.RoleId ? (
             showMap()
           ) : (
             <BaseLayout displayFooter>

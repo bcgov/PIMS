@@ -6,7 +6,7 @@ import { PropertyTypes } from '@/constants/propertyTypes';
 import { ClassificationType } from '@/constants/classificationTypes';
 import { CommonFiltering } from '@/interfaces/ICommonFiltering';
 import { getConfig } from '@/constants/config';
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import { GetManyResponse } from '@/interfaces/GetManyResponse';
 
 export interface PropertyFuzzySearch {
