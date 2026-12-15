@@ -1,7 +1,9 @@
 name: 'Pull Request Labeler'
 on:
-  - pull_request_target
-  - '.github/workflows/pr-labeller.yml' # Triggers on changes to itself.
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  paths:
+    - '.github/workflows/pr-labeller.yml'
 
 jobs:
   triage:
