@@ -124,7 +124,7 @@ export const lookupProjectStatuses = async (req: Request, res: Response) => {
  * @returns {Response}      A 200 status and a list of tasks.
  */
 export const lookupTasks = async (req: Request, res: Response) => {
-  const statusId = req.query.statusId ? parseInt(req.query.statusId.toString()) : undefined;
+  const statusId = req.query.statusId ? Number.parseInt(req.query.statusId.toString()) : undefined;
   const tasks = (
     await AppDataSource.getRepository(Task).find({ where: { StatusId: statusId } })
   ).sort((a, b) => a.SortOrder - b.SortOrder);
@@ -155,7 +155,7 @@ export const lookupPropertyTypes = async (req: Request, res: Response) => {
  * @returns A response with note types and status code 200.
  */
 export const lookupNoteTypes = async (req: Request, res: Response) => {
-  const statusId = req.query.statusId ? parseInt(req.query.statusId.toString()) : undefined;
+  const statusId = req.query.statusId ? Number.parseInt(req.query.statusId.toString()) : undefined;
   const types = (
     await AppDataSource.getRepository(NoteType).find({ where: { StatusId: statusId } })
   ).sort((a, b) => a.SortOrder - b.SortOrder);
@@ -174,7 +174,7 @@ export const lookupNoteTypes = async (req: Request, res: Response) => {
  * @returns A response with monetary types and status code 200.
  */
 export const lookupMonetaryTypes = async (req: Request, res: Response) => {
-  const statusId = req.query.statusId ? parseInt(req.query.statusId.toString()) : undefined;
+  const statusId = req.query.statusId ? Number.parseInt(req.query.statusId.toString()) : undefined;
   const types = (
     await AppDataSource.getRepository(MonetaryType).find({ where: { StatusId: statusId } })
   ).sort((a, b) => a.SortOrder - b.SortOrder);
@@ -193,7 +193,7 @@ export const lookupMonetaryTypes = async (req: Request, res: Response) => {
  * @returns A response with timestamp types and status code 200.
  */
 export const lookupTimestampTypes = async (req: Request, res: Response) => {
-  const statusId = req.query.statusId ? parseInt(req.query.statusId.toString()) : undefined;
+  const statusId = req.query.statusId ? Number.parseInt(req.query.statusId.toString()) : undefined;
   const types = (
     await AppDataSource.getRepository(TimestampType).find({ where: { StatusId: statusId } })
   ).sort((a, b) => a.SortOrder - b.SortOrder);

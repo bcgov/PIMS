@@ -44,7 +44,7 @@ export const getBuildings = async (req: Request, res: Response) => {
  */
 export const getBuilding = async (req: Request, res: Response) => {
   const buildingId = Number(req.params.buildingId);
-  if (isNaN(buildingId)) {
+  if (Number.isNaN(buildingId)) {
     return res.status(400).send('Building Id is invalid.');
   }
 
@@ -90,7 +90,7 @@ export const getBuilding = async (req: Request, res: Response) => {
  */
 export const updateBuilding = async (req: Request, res: Response) => {
   const buildingId = Number(req.params.buildingId);
-  if (isNaN(buildingId) || buildingId !== req.body.Id) {
+  if (Number.isNaN(buildingId) || buildingId !== req.body.Id) {
     return res.status(400).send('Building ID was invalid or mismatched with body.');
   }
   const user = req.pimsUser;
@@ -107,7 +107,7 @@ export const updateBuilding = async (req: Request, res: Response) => {
  */
 export const deleteBuilding = async (req: Request, res: Response) => {
   const buildingId = Number(req.params.buildingId);
-  if (isNaN(buildingId)) {
+  if (Number.isNaN(buildingId)) {
     return res.status(400).send('Building ID was invalid.');
   }
   const delResult = await buildingService.deleteBuildingById(buildingId, req.pimsUser);

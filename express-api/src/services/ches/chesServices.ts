@@ -213,8 +213,8 @@ const sendEmailAsync = async (email: IEmail, user?: User): Promise<IEmailSentRes
 
   // If a default delay is set, apply that to the email.
   if (cfg.ches.secondsToDelay) {
-    const numSeconds = parseInt(cfg.ches.secondsToDelay);
-    if (!isNaN(numSeconds)) {
+    const numSeconds = Number.parseInt(cfg.ches.secondsToDelay);
+    if (!Number.isNaN(numSeconds)) {
       if (!email.delayTS) {
         email.delayTS = 0;
       }

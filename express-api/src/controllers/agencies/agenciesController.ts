@@ -49,7 +49,7 @@ export const addAgency = async (req: Request, res: Response) => {
  * @returns {Response}        A 200 status and the agency data.
  */
 export const getAgencyById = async (req: Request, res: Response) => {
-  const agency = await agencyService.getAgencyById(parseInt(req.params.id));
+  const agency = await agencyService.getAgencyById(Number.parseInt(req.params.id));
   if (!agency) {
     return res.status(404).send('Agency does not exist.');
   }
@@ -91,6 +91,6 @@ export const deleteAgencyById = async (req: Request, res: Response) => {
   if (!idParse.success) {
     return res.status(400).send(idParse);
   }
-  await agencyService.deleteAgencyById(parseInt(idParse.data));
+  await agencyService.deleteAgencyById(Number.parseInt(idParse.data));
   return res.status(204).send();
 };

@@ -86,7 +86,7 @@ export const AgencySimpleTable = (props: IAgencySimpleTable) => {
       flex: 1,
       editable: edit,
       type: 'singleSelect',
-      valueOptions: Object.keys(AgencyResponseType).filter((key) => isNaN(Number(key))),
+      valueOptions: Object.keys(AgencyResponseType).filter((key) => Number.isNaN(Number(key))),
     },
   ];
   return (

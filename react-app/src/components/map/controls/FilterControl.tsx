@@ -152,10 +152,10 @@ const FilterControl = (props: FilterControlProps) => {
               onClick={() => {
                 const formValues = formMethods.getValues();
                 const newFilter: MapFilter = {
-                  PID: !isNaN(parseInt(formValues.PID.replace(/-/g, '').trim()))
-                    ? parseInt(formValues.PID.replace(/-/g, '').trim())
+                  PID: !Number.isNaN(Number.parseInt(formValues.PID.replace(/-/g, '').trim()))
+                    ? Number.parseInt(formValues.PID.replace(/-/g, '').trim())
                     : undefined,
-                  PIN: !isNaN(parseInt(formValues.PIN)) ? parseInt(formValues.PIN) : undefined,
+                  PIN: !Number.isNaN(Number.parseInt(formValues.PIN)) ? Number.parseInt(formValues.PIN) : undefined,
                   Name:
                     formValues.Name && formValues.Name.trim().length
                       ? formValues.Name.trim()

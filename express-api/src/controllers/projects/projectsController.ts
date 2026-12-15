@@ -25,7 +25,7 @@ export const getDisposalProject = async (req: Request, res: Response) => {
   const permittedRoles = [Roles.ADMIN];
   const user = req.pimsUser;
   const projectId = Number(req.params.projectId);
-  if (isNaN(projectId)) {
+  if (Number.isNaN(projectId)) {
     return res.status(400).send('Project ID was invalid.');
   }
   const project = await projectServices.getProjectById(projectId);
@@ -65,7 +65,7 @@ export const updateDisposalProject = async (req: Request, res: Response) => {
   }
 
   const projectId = Number(req.params.projectId);
-  if (isNaN(projectId)) {
+  if (Number.isNaN(projectId)) {
     return res.status(400).send('Invalid Project ID');
   }
 
@@ -96,7 +96,7 @@ export const updateDisposalProject = async (req: Request, res: Response) => {
  */
 export const deleteDisposalProject = async (req: Request, res: Response) => {
   const projectId = Number(req.params.projectId);
-  if (isNaN(projectId)) {
+  if (Number.isNaN(projectId)) {
     return res.status(400).send('Invalid Project ID');
   }
   // Only admins can delete projects
@@ -205,7 +205,7 @@ export const updateProjectAgencyResponses = async (req: Request, res: Response) 
     return res.status(400).send('List of agency responses not properly formatted.');
   }
   const projectId = Number(req.params.projectId);
-  if (isNaN(projectId)) {
+  if (Number.isNaN(projectId)) {
     return res.status(400).send('Invalid Project ID');
   }
   // Only admins can edit projects

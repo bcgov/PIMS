@@ -87,8 +87,8 @@ export const cancelChesMessages = async (req: Request, res: Response) => {
  */
 export const searchGeocoderAddresses = async (req: Request, res: Response) => {
   const address = String(req.query.address);
-  const minScore = isNaN(Number(req.query.minScore)) ? undefined : String(req.query.minScore);
-  const maxResults = isNaN(Number(req.query.maxResults)) ? undefined : String(req.query.maxResults);
+  const minScore = Number.isNaN(Number(req.query.minScore)) ? undefined : String(req.query.minScore);
+  const maxResults = Number.isNaN(Number(req.query.maxResults)) ? undefined : String(req.query.maxResults);
   const geoReturn = await geocoderService.getSiteAddresses(address, minScore, maxResults);
   return res.status(200).send(geoReturn);
 };
@@ -102,9 +102,9 @@ export const searchGeocoderAddresses = async (req: Request, res: Response) => {
  */
 export const getJurisdictionRollNumberByPid = async (req: Request, res: Response) => {
   const pidQuery = req.query.pid as string;
-  if (parseInt(pidQuery)) {
+  if (Number.parseInt(pidQuery)) {
     const result = await AppDataSource.getRepository(JurRollPidXref).findOne({
-      where: { PID: parseInt(pidQuery) },
+      where: { PID: Number.parseInt(pidQuery) },
     });
     if (!result) {
       return res.status(404).send('PID not found.');
