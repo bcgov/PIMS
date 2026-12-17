@@ -1,6 +1,6 @@
 import { Roles } from '@/constants/roles';
 import { UserContext } from '@/contexts/userContext';
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import { CircularProgress, Paper, Typography } from '@mui/material';
 import { PropsWithChildren, useContext, useEffect, useRef } from 'react';
 import React from 'react';

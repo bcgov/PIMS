@@ -1,4 +1,4 @@
-import { useSSO } from '@bcgov/citz-imb-sso-react';
+import useSSO from '@/hooks/useSSO';
 import { useMemo } from 'react';
 
 export type FetchResponse = Response & { parsedBody?: Record<string, any> | string };
