@@ -161,15 +161,19 @@ const AgencySearchTable = (props: IAgencySearchTable) => {
             onBlur={() => {
               setAutoCompleteVal(null);
             }}
-            InputProps={{
-              ...params.InputProps,
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search />
-                </InputAdornment>
-              ),
-            }}
             label={'Search by any keyword...'}
+            slotProps={{
+              ...params.slotProps,
+
+              input: {
+                ...params.slotProps.input,
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search />
+                  </InputAdornment>
+                ),
+              }
+            }}
           />
         )}
       />

@@ -49,7 +49,6 @@ const MultiselectFormField = (props: MultiselectFormFieldProps) => {
           disablePortal={false}
           id={`multiselect-input-${label}`}
           options={options}
-          PaperComponent={CustomPaper}
           sx={sx}
           limitTags={2}
           fullWidth
@@ -57,7 +56,7 @@ const MultiselectFormField = (props: MultiselectFormFieldProps) => {
           isOptionEqualToValue={(sourceOption, selectedOption) =>
             sourceOption.value === selectedOption.value
           }
-          renderTags={(selectedOptions, props) =>
+          renderValue={(selectedOptions, props) =>
             selectedOptions.map((option, index) => (
               <Chip
                 {...props({ index })}
@@ -107,7 +106,9 @@ const MultiselectFormField = (props: MultiselectFormFieldProps) => {
           }}
           value={getValues()[name]}
           {...rest}
-        />
+          slots={{
+            paper: CustomPaper
+          }} />
       )}
     />
   );

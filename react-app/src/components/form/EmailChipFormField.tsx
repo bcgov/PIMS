@@ -46,12 +46,11 @@ const EmailChipFormField = (props: EmailChipFormFieldProps) => {
           disablePortal={false}
           id={`emailchipinput-${label}`}
           options={[]}
-          PaperComponent={CustomPaper}
           sx={sx}
           fullWidth
           disableClearable={true}
           getOptionLabel={(option: string) => option}
-          renderTags={(emails, props) => {
+          renderValue={(emails, props) => {
             return emails.map((email, index) => (
               <Chip key={email} label={email} variant="outlined" {...props({ index })} />
             ));
@@ -91,7 +90,9 @@ const EmailChipFormField = (props: EmailChipFormFieldProps) => {
           value={getValues()[name]}
           inputValue={inputValue}
           {...rest}
-        />
+          slots={{
+            paper: CustomPaper
+          }} />
       )}
     />
   );

@@ -67,7 +67,6 @@ const AutocompleteFormField = (
           disablePortal={false}
           id={`autocompleteinput-${label}`}
           options={options}
-          PaperComponent={CustomPaper}
           sx={sx}
           disableClearable={disableClearable ?? true}
           disabled={disabled}
@@ -116,7 +115,9 @@ const AutocompleteFormField = (
           isOptionEqualToValue={(option, value) => option.value === value.value}
           value={options.find((option) => option.value === getValues()[name]) ?? null}
           {...rest}
-        />
+          slots={{
+            paper: CustomPaper
+          }} />
       )}
     />
   );
