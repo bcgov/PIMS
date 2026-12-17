@@ -88,10 +88,10 @@ const AddProject = () => {
       <FormProvider {...formMethods}>
         <Typography variant="h5">Project Information</Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextFormField required fullWidth name={'Name'} label={'Name'} />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <AutocompleteFormField
               required
               name={'TierLevelId'}
@@ -105,7 +105,7 @@ const AddProject = () => {
               }
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextFormField
               multiline
               minRows={3}
@@ -124,7 +124,7 @@ const AddProject = () => {
         )}
         <Typography variant="h5">Financial Information</Typography>
         <Grid container spacing={2}>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField
               InputProps={{
                 startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -142,7 +142,7 @@ const AddProject = () => {
               required
             />
           </Grid>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField
               InputProps={{
                 startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -160,7 +160,7 @@ const AddProject = () => {
               required
             />
           </Grid>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField
               InputProps={{
                 startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -178,7 +178,7 @@ const AddProject = () => {
               required
             />
           </Grid>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField
               InputProps={{
                 startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -189,7 +189,7 @@ const AddProject = () => {
               label={'Appraised value'}
             />
           </Grid>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField
               InputProps={{
                 startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -200,7 +200,7 @@ const AddProject = () => {
               label={'Estimated sales cost'}
             />
           </Grid>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField
               InputProps={{
                 startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -215,7 +215,7 @@ const AddProject = () => {
         <Typography variant="h5">Documentation</Typography>
         <Grid container spacing={2}>
           {tasksForAddState.map((task, idx) => (
-            <Grid key={`${task.Id}-task-grid`} item xs={12}>
+            <Grid key={`${task.Id}-task-grid`} size={12}>
               <SingleSelectBoxFormField
                 name={`Tasks.${idx}.IsCompleted`}
                 label={task.Name}
@@ -223,7 +223,7 @@ const AddProject = () => {
               />
             </Grid>
           ))}
-          <Grid item xs={12}>
+          <Grid size={12}>
             {exemptionWasRequested && (
               <TextFormField
                 fullWidth
@@ -241,7 +241,7 @@ const AddProject = () => {
         </Grid>
         <Typography variant="h5">Approval</Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <SingleSelectBoxFormField
               name={'Approval'}
               label={

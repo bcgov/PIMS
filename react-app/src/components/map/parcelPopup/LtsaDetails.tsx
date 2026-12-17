@@ -69,38 +69,38 @@ const LtsaDetails = (props: LtsaDetailsProps) => {
             />
             {/* OWNERSHIP */}
             <GridSubtitle>Ownership by Interest</GridSubtitle>
-            <Grid container item xs={12}>
-              <Grid item xs={2}>
+            <Grid container size={12}>
+              <Grid size={2}>
                 %
               </Grid>
-              <Grid container item xs={10}>
-                <Grid item xs={9}>
+              <Grid container size={10}>
+                <Grid size={9}>
                   {'Owner(s)'}
                 </Grid>
-                <Grid item xs={3}>
+                <Grid size={3}>
                   {'Incorporation #'}
                 </Grid>
               </Grid>
             </Grid>
 
             {ltsaData.order.orderedProduct.fieldedData.ownershipGroups.map((group, index) => (
-              <Grid item container xs={12} key={index}>
-                <Grid item xs={2}>
+              <Grid container key={index} size={12}>
+                <Grid size={2}>
                   <Typography variant="smallTable">
                     {`${((parseFloat(group.interestFractionNumerator) / parseFloat(group.interestFractionDenominator)) * 100).toFixed(2)}%`}{' '}
                   </Typography>
                 </Grid>
-                <Grid item xs={10} container>
+                <Grid container size={10}>
                   {ltsaData.order.orderedProduct.fieldedData.ownershipGroups
                     .at(index)
                     .titleOwners.map((owner, subindex) => (
-                      <Grid item container xs={12} key={subindex}>
-                        <Grid item xs={9}>
+                      <Grid container key={subindex} size={12}>
+                        <Grid size={9}>
                           <Typography variant="smallTable">
                             {`${owner.lastNameOrCorpName1}${owner.givenName ? `, ${owner.givenName}` : ''}`}{' '}
                           </Typography>
                         </Grid>
-                        <Grid item xs={3}>
+                        <Grid size={3}>
                           <Typography variant="smallTable">{owner.incorporationNumber}</Typography>
                         </Grid>
                       </Grid>
@@ -113,43 +113,43 @@ const LtsaDetails = (props: LtsaDetailsProps) => {
             <GridSubtitle>Charge Details</GridSubtitle>
             {ltsaData.order.orderedProduct.fieldedData.chargesOnTitle ? (
               <>
-                <Grid container item xs={12}>
-                  <Grid item xs={2}>
+                <Grid container size={12}>
+                  <Grid size={2}>
                     #
                   </Grid>
-                  <Grid item xs={2}>
+                  <Grid size={2}>
                     Status
                   </Grid>
-                  <Grid item xs={2}>
+                  <Grid size={2}>
                     Received
                   </Grid>
-                  <Grid item xs={3}>
+                  <Grid size={3}>
                     Transaction Type
                   </Grid>
-                  <Grid item xs={3}>
+                  <Grid size={3}>
                     Remarks
                   </Grid>
                 </Grid>
                 {ltsaData.order.orderedProduct.fieldedData.chargesOnTitle.map(
                   (chargeOnTitle, index) => (
-                    <Grid key={index} item container xs={12}>
-                      <Grid item xs={2}>
+                    <Grid key={index} container size={12}>
+                      <Grid size={2}>
                         <Typography variant="smallTable">{chargeOnTitle.chargeNumber}</Typography>
                       </Grid>
-                      <Grid item xs={2}>
+                      <Grid size={2}>
                         <Typography variant="smallTable">{chargeOnTitle.status}</Typography>
                       </Grid>
-                      <Grid item xs={2}>
+                      <Grid size={2}>
                         <Typography variant="smallTable">
                           {dateFormatter(chargeOnTitle.charge.applicationReceivedDate)}
                         </Typography>
                       </Grid>
-                      <Grid item xs={3}>
+                      <Grid size={3}>
                         <Typography variant="smallTable">
                           {chargeOnTitle.charge.transactionType}
                         </Typography>
                       </Grid>
-                      <Grid item xs={3}>
+                      <Grid size={3}>
                         <Typography variant="smallTable">{chargeOnTitle.chargeRemarks}</Typography>
                       </Grid>
                     </Grid>

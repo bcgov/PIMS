@@ -42,10 +42,10 @@ const AddAdministrativeArea = () => {
           Add New Administrative Area
         </Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextFormField required name={'Name'} label={'Name'} />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <AutocompleteFormField
               required
               name={'RegionalDistrictId'}

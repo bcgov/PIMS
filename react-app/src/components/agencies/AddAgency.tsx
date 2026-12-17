@@ -55,16 +55,16 @@ const AddAgency = () => {
           Add New Agency
         </Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Typography variant="h5">Agency Details</Typography>
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextFormField required fullWidth name={'Name'} label={`Agency Name`} />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextFormField required fullWidth name={'Code'} label={`Agency Code`} />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextFormField
               fullWidth
               multiline
@@ -73,7 +73,7 @@ const AddAgency = () => {
               label={'Description'}
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <AutocompleteFormField
               name={'ParentId'}
               label={'Parent Agency'}
@@ -85,19 +85,19 @@ const AddAgency = () => {
               disableClearable={false}
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Typography mt={'2rem'} variant="h5">
               Notifications
             </Typography>
           </Grid>
 
-          <Grid item xs={12}>
+          <Grid size={12}>
             <SingleSelectBoxFormField name="SendEmail" label="Enable Email Notifications" />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <EmailChipFormField name="To" label="To" />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <EmailChipFormField name="CC" label="CC" />
           </Grid>
         </Grid>

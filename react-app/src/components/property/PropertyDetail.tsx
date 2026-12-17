@@ -228,9 +228,7 @@ const PropertyDetail = (props: IPropertyDetail) => {
       case 'LandArea':
         return <Typography>{`${val} Hectares`}</Typography>;
       case 'Tenancy':
-        return (
-          <Typography>{`${val}${/^(0|[1-9]\d*)?(\.\d+)?(?<=\d)$/.test(val) ? ' %' : ''}`}</Typography>
-        );
+        return (<Typography>{`${val}${/^(0|[1-9]\d*)?(\.\d+)?(?<=\d)$/.test(val) ? ' %' : ''}`}</Typography>);
       case 'PostalCode':
         if (val == null) return '';
         // eslint-disable-next-line no-case-declarations

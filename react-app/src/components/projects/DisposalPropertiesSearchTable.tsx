@@ -164,7 +164,7 @@ const DisposalProjectSearch = (props: IDisposalProjectSearch) => {
           return (
             <ListItem {...props} key={`${option.Id},${option.PropertyTypeId}`}>
               <Grid container>
-                <Grid item xs={1} pt={1} mr={1}>
+                <Grid pt={1} mr={1} size={1}>
                   <ListItemAvatar>
                     <ClassificationIcon
                       iconType={option.Type.toLowerCase() as 'building' | 'parcel'}
@@ -175,13 +175,13 @@ const DisposalProjectSearch = (props: IDisposalProjectSearch) => {
                     />
                   </ListItemAvatar>
                 </Grid>
-                <Grid item xs={5}>
+                <Grid size={5}>
                   <ListItemText
                     primary={getPidPinLabel(option)}
                     secondary={getAddressLabel(option)}
                   />
                 </Grid>
-                <Grid item xs={5}>
+                <Grid size={5}>
                   <ListItemText
                     primary={option.Agency?.Name ?? 'No Agency'}
                     secondary={option.Name && option.Name !== '' ? option.Name : 'No Name'}

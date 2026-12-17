@@ -118,10 +118,10 @@ const AdministrativeAreaDetail = (props: IAdministrativeAreaDetail) => {
       >
         <FormProvider {...formMethods}>
           <Grid spacing={2} container>
-            <Grid mt={2} item xs={12}>
+            <Grid mt={2} size={12}>
               <TextFormField required fullWidth name={'Name'} label={'Name'} />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <AutocompleteFormField
                 required
                 options={
@@ -134,7 +134,7 @@ const AdministrativeAreaDetail = (props: IAdministrativeAreaDetail) => {
                 label={'Regional District'}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <SingleSelectBoxFormField name={'IsDisabled'} label={'Is Disabled'} />
             </Grid>
           </Grid>

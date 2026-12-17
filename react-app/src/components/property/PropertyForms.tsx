@@ -131,7 +131,7 @@ export const GeneralInformationForm = (props: IGeneralInformationForm) => {
         Address
       </Typography>
       <Grid container spacing={2}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Controller
             name={'Address1'}
             control={formContext.control}
@@ -180,13 +180,13 @@ export const GeneralInformationForm = (props: IGeneralInformationForm) => {
           />
         </Grid>
         {propertyType === 'Parcel' && (
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Typography variant={'caption'}>
               Please note that either a PID or PIN is required for a Parcel entry
             </Typography>
           </Grid>
         )}
-        <Grid item xs={6}>
+        <Grid size={6}>
           <TextFormField
             fullWidth
             name={'PID'}
@@ -211,7 +211,7 @@ export const GeneralInformationForm = (props: IGeneralInformationForm) => {
             }}
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <TextFormField
             numeric
             fullWidth
@@ -236,7 +236,7 @@ export const GeneralInformationForm = (props: IGeneralInformationForm) => {
             }}
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <AutocompleteFormField
             required
             name={'AdministrativeAreaId'}
@@ -245,7 +245,7 @@ export const GeneralInformationForm = (props: IGeneralInformationForm) => {
             noOptionsText={`No matches. Request an administrative area at ${(lookup.data?.Config?.contactEmail ?? 'RealPropertyDivision.Disposals@gov.bc.ca').split('@').join(' @')}`} // TODO: Replace this with a dialog
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <TextFormField
             fullWidth
             name={'Postal'}
@@ -260,7 +260,7 @@ export const GeneralInformationForm = (props: IGeneralInformationForm) => {
             }}
           />
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <AutocompleteFormField
             allowNestedIndent
             required
@@ -269,7 +269,7 @@ export const GeneralInformationForm = (props: IGeneralInformationForm) => {
             options={props.agencies ?? []}
           />
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <ParcelMap
             height={'500px'}
             mapRef={map}
@@ -311,7 +311,7 @@ export const ParcelInformationForm = (props: IParcelInformationForm) => {
         Parcel Information
       </Typography>
       <Grid container spacing={2}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <AutocompleteFormField
             required
             name={'ClassificationId'}
@@ -319,7 +319,7 @@ export const ParcelInformationForm = (props: IParcelInformationForm) => {
             options={props.classificationOptions ?? []}
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <TextFormField
             fullWidth
             label={'Land Area'}
@@ -329,7 +329,7 @@ export const ParcelInformationForm = (props: IParcelInformationForm) => {
             }}
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <SelectFormField
             label={
               <Box display={'inline-flex'} alignItems={'center'}>
@@ -347,7 +347,7 @@ export const ParcelInformationForm = (props: IParcelInformationForm) => {
             required={false}
           />
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <TextFormField multiline label={'Description'} name={'Description'} fullWidth />
         </Grid>
       </Grid>
@@ -367,7 +367,7 @@ export const BuildingInformationForm = (props: IBuildingInformationForm) => {
       <Typography mt={'2rem'} variant="h5">{`Building Information`}</Typography>
 
       <Grid container spacing={2}>
-        <Grid item xs={12} paddingTop={'1rem'}>
+        <Grid paddingTop={'1rem'} size={12}>
           <AutocompleteFormField
             name={`ClassificationId`}
             label={'Building classification'}
@@ -380,10 +380,10 @@ export const BuildingInformationForm = (props: IBuildingInformationForm) => {
             }
           />
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <TextFormField required fullWidth label={'Building name'} name={`Name`} />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <AutocompleteFormField
             label={'Main usage'}
             name={`BuildingPredominateUseId`}
@@ -396,7 +396,7 @@ export const BuildingInformationForm = (props: IBuildingInformationForm) => {
             }
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <AutocompleteFormField
             label={'Construction type'}
             name={`BuildingConstructionTypeId`}
@@ -409,7 +409,7 @@ export const BuildingInformationForm = (props: IBuildingInformationForm) => {
             }
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <TextFormField
             name={`TotalArea`}
             label={'Total area'}
@@ -425,7 +425,7 @@ export const BuildingInformationForm = (props: IBuildingInformationForm) => {
             }}
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <TextFormField
             name={`RentableArea`}
             required
@@ -446,7 +446,7 @@ export const BuildingInformationForm = (props: IBuildingInformationForm) => {
             }}
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <TextFormField
             name={`BuildingTenancy`}
             label={'Tenancy'}
@@ -471,10 +471,10 @@ export const BuildingInformationForm = (props: IBuildingInformationForm) => {
             }}
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <DateFormField name={`BuildingTenancyUpdatedOn`} label={'Tenancy date'} />
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <TextFormField
             multiline
             label={'Description'}
@@ -539,7 +539,7 @@ export const NetBookValue = (props: INetBookValue) => {
         {/* Render the current year row first */}
         {fields?.map((netbook, idx) => (
           <React.Fragment key={`netbook-item-${netbook.id}`}>
-            <Grid item xs={4}>
+            <Grid size={4}>
               <SelectFormField
                 required
                 name={`${name}.${idx}.FiscalYear`}
@@ -566,10 +566,10 @@ export const NetBookValue = (props: INetBookValue) => {
                 }
               />
             </Grid>
-            <Grid item xs={4}>
+            <Grid size={4}>
               <DateFormField name={`${name}.${idx}.EffectiveDate`} label={'Effective date'} />
             </Grid>
-            <Grid item xs={4}>
+            <Grid size={4}>
               <TextFormField
                 name={`${name}.${idx}.Value`}
                 label={'Net Book Value'}

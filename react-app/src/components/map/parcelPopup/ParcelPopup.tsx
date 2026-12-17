@@ -224,14 +224,12 @@ export const ParcelPopup = (props: ParcelPopupProps) => {
           )}
           {parcelData?.length > 1 ? (
             <Grid
-              item
-              xs={12}
               sx={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
               }}
-            >
+              size={12}>
               <IconButton size="small" onClick={() => setParcelIndex(Math.max(0, parcelIndex - 1))}>
                 <KeyboardDoubleArrowLeftIcon fontSize="small" />
               </IconButton>

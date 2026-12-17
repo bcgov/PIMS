@@ -8,28 +8,24 @@ interface GridColumnProps extends PropsWithChildren {
 }
 export const LeftGridColumn = (props: GridColumnProps) => (
   <Grid
-    item
-    xs={props.size ?? 4}
     typography={typographyStyle}
     sx={{
       fontWeight: 'bold',
       display: 'flex',
       alignItems: props.alignment ?? 'center',
     }}
-  >
+    size={props.size ?? 4}>
     {props.children}
   </Grid>
 );
 export const RightGridColumn = (props: GridColumnProps) => (
   <Grid
-    item
-    xs={props.size ?? 7}
     typography={typographyStyle}
     sx={{
       display: 'flex',
       alignItems: props.alignment ?? 'center',
     }}
-  >
+    size={props.size ?? 7}>
     {props.children ?? ''}
   </Grid>
 );
@@ -66,7 +62,7 @@ export const GridColumnPair = (props: GridColumnPairProps) => {
 
 export const GridSubtitle = (props: PropsWithChildren) => (
   <>
-    <Grid item xs={12}>
+    <Grid size={12}>
       <Typography
         variant="h4"
         sx={{
@@ -76,6 +72,6 @@ export const GridSubtitle = (props: PropsWithChildren) => (
         {props.children}
       </Typography>
     </Grid>
-    <Grid item xs={12} sx={{ borderTop: 'solid 1px gray' }} />
+    <Grid sx={{ borderTop: 'solid 1px gray' }} size={12} />
   </>
 );

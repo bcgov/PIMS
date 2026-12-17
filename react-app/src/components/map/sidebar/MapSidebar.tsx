@@ -117,7 +117,7 @@ const MapSidebar = (props: MapSidebarProps) => {
       >
         {/* Sidebar Header */}
         <Grid container height={50} sx={{ backgroundColor: 'rgb(221,221,221)' }}>
-          <Grid item xs={3} display={'flex'} justifyContent={'center'} alignItems={'center'}>
+          <Grid display={'flex'} justifyContent={'center'} alignItems={'center'} size={3}>
             <IconButton onClick={() => setFilterOpen(!filterOpen)} id="map-filter-open">
               <FilterList />
             </IconButton>
@@ -153,7 +153,7 @@ const MapSidebar = (props: MapSidebarProps) => {
               </IconButton>
             </Tooltip>
           </Grid>
-          <Grid item xs={7} display={'flex'} justifyContent={'center'} alignItems={'center'}>
+          <Grid display={'flex'} justifyContent={'center'} alignItems={'center'} size={7}>
             <IconButton
               id="sidebar-decrement"
               size="small"
@@ -165,14 +165,14 @@ const MapSidebar = (props: MapSidebarProps) => {
             >
               <ArrowCircleLeft fontSize="small" />
             </IconButton>
-            <Grid item container display={'flex'} justifyContent={'center'} id="sidebar-count">
-              <Grid item>
+            <Grid container display={'flex'} justifyContent={'center'} id="sidebar-count">
+              <Grid>
                 <Typography
                   margin={'0 0.3em'}
                   fontSize={'0.8em'}
                 >{`${pageIndex + 1} of ${formatNumber(Math.max(Math.ceil(propertiesInBounds.length / propertyPageSize), 1))}`}</Typography>
               </Grid>
-              <Grid item>
+              <Grid>
                 <Typography
                   margin={'0 0.3em'}
                   fontSize={'0.8em'}
@@ -191,7 +191,7 @@ const MapSidebar = (props: MapSidebarProps) => {
               <ArrowCircleRight fontSize="small" />
             </IconButton>
           </Grid>
-          <Grid item xs={2} display={'flex'} justifyContent={'center'} alignItems={'center'}>
+          <Grid display={'flex'} justifyContent={'center'} alignItems={'center'} size={2}>
             <IconButton onClick={() => setSidebarOpen(false)} id="sidebar-button-close">
               <Icon sx={{ mb: '2px' }}>
                 <img height={18} width={18} src={sideBarIcon} />

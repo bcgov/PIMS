@@ -68,13 +68,11 @@ const FilterControl = (props: FilterControlProps) => {
       <FormProvider {...formMethods}>
         <Grid container gap={1}>
           <Grid
-            item
-            xs={12}
             display={'inline-flex'}
             alignItems={'center'}
             justifyContent={'space-between'}
             mb={'1em'}
-          >
+            size={12}>
             <Typography variant="h4">Inventory Filter</Typography>
           </Grid>
           <TextFormField fullWidth name={'PID'} label={`PID`} isPid></TextFormField>
@@ -135,7 +133,11 @@ const FilterControl = (props: FilterControlProps) => {
             }
           />
           <ToggleSwitch name={'InERP'} label="In ERP" />
-          <Grid item xs={12} justifyContent={'space-between'} display={'inline-flex'} gap={1}>
+          <Grid
+            justifyContent={'space-between'}
+            display={'inline-flex'}
+            gap={1}
+            size={12}>
             <Button
               variant="outlined"
               fullWidth
