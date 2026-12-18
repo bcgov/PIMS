@@ -107,8 +107,9 @@ const MultiselectFormField = (props: MultiselectFormFieldProps) => {
           value={getValues()[name]}
           {...rest}
           slots={{
-            paper: CustomPaper
-          }} />
+            paper: CustomPaper,
+          }}
+        />
       )}
     />
   );

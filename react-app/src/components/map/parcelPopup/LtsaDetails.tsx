@@ -70,16 +70,10 @@ const LtsaDetails = (props: LtsaDetailsProps) => {
             {/* OWNERSHIP */}
             <GridSubtitle>Ownership by Interest</GridSubtitle>
             <Grid container size={12}>
-              <Grid size={2}>
-                %
-              </Grid>
+              <Grid size={2}>%</Grid>
               <Grid container size={10}>
-                <Grid size={9}>
-                  {'Owner(s)'}
-                </Grid>
-                <Grid size={3}>
-                  {'Incorporation #'}
-                </Grid>
+                <Grid size={9}>{'Owner(s)'}</Grid>
+                <Grid size={3}>{'Incorporation #'}</Grid>
               </Grid>
             </Grid>
 
@@ -114,21 +108,11 @@ const LtsaDetails = (props: LtsaDetailsProps) => {
             {ltsaData.order.orderedProduct.fieldedData.chargesOnTitle ? (
               <>
                 <Grid container size={12}>
-                  <Grid size={2}>
-                    #
-                  </Grid>
-                  <Grid size={2}>
-                    Status
-                  </Grid>
-                  <Grid size={2}>
-                    Received
-                  </Grid>
-                  <Grid size={3}>
-                    Transaction Type
-                  </Grid>
-                  <Grid size={3}>
-                    Remarks
-                  </Grid>
+                  <Grid size={2}>#</Grid>
+                  <Grid size={2}>Status</Grid>
+                  <Grid size={2}>Received</Grid>
+                  <Grid size={3}>Transaction Type</Grid>
+                  <Grid size={3}>Remarks</Grid>
                 </Grid>
                 {ltsaData.order.orderedProduct.fieldedData.chargesOnTitle.map(
                   (chargeOnTitle, index) => (

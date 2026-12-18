@@ -91,8 +91,9 @@ const EmailChipFormField = (props: EmailChipFormFieldProps) => {
           inputValue={inputValue}
           {...rest}
           slots={{
-            paper: CustomPaper
-          }} />
+            paper: CustomPaper,
+          }}
+        />
       )}
     />
   );

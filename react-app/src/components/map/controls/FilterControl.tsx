@@ -72,7 +72,8 @@ const FilterControl = (props: FilterControlProps) => {
             alignItems={'center'}
             justifyContent={'space-between'}
             mb={'1em'}
-            size={12}>
+            size={12}
+          >
             <Typography variant="h4">Inventory Filter</Typography>
           </Grid>
           <TextFormField fullWidth name={'PID'} label={`PID`} isPid></TextFormField>
@@ -133,11 +134,7 @@ const FilterControl = (props: FilterControlProps) => {
             }
           />
           <ToggleSwitch name={'InERP'} label="In ERP" />
-          <Grid
-            justifyContent={'space-between'}
-            display={'inline-flex'}
-            gap={1}
-            size={12}>
+          <Grid justifyContent={'space-between'} display={'inline-flex'} gap={1} size={12}>
             <Button
               variant="outlined"
               fullWidth

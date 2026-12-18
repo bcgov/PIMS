@@ -230,14 +230,13 @@ const DisposalProjectSearch = (props: IDisposalProjectSearch) => {
                     <Search />
                   </InputAdornment>
                 ),
-              }
+              },
             }}
           />
         )}
       />
       <DataGrid
         getRowId={(row) => row.Id + row.Type}
-        autoHeight
         hideFooter
         columns={columns}
         rows={rows}
@@ -246,6 +245,7 @@ const DisposalProjectSearch = (props: IDisposalProjectSearch) => {
           '& .MuiDataGrid-row:hover': {
             backgroundColor: 'transparent',
           },
+          display: 'flex',
         }}
       />
     </Box>

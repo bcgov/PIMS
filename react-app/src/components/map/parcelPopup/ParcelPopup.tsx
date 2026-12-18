@@ -229,7 +229,8 @@ export const ParcelPopup = (props: ParcelPopupProps) => {
                 justifyContent: 'space-between',
                 alignItems: 'center',
               }}
-              size={12}>
+              size={12}
+            >
               <IconButton size="small" onClick={() => setParcelIndex(Math.max(0, parcelIndex - 1))}>
                 <KeyboardDoubleArrowLeftIcon fontSize="small" />
               </IconButton>
