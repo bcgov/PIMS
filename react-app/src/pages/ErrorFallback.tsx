@@ -19,7 +19,7 @@ import { FetchResponse } from '@/hooks/useFetch';
  * @param {Object} props - The component props.
  * @param {Error} props.error - The error object that caused the fallback.
  * @param {Function} props.resetErrorBoundary - A function to reset the error boundary and retry the render.
- * @returns {JSX.Element} The rendered error fallback component.
+ * @returns {React.JSX.Element} The rendered error fallback component.
  */
 const ErrorFallback = ({ error, resetErrorBoundary }) => {
   // Call resetErrorBoundary() to reset the error boundary and retry the render.
@@ -74,7 +74,8 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
               ...commonResultStyle,
               backgroundColor: appTheme.palette.success.light,
               color: appTheme.palette.text.secondary,
-            }}>
+            }}
+          >
             <TaskAltIcon sx={{ marginRight: '0.5em', color: appTheme.palette.success.main }} />
             <Typography sx={{ marginRight: '4em' }}>Thank you for your feedback.</Typography>
             <IconButton
@@ -96,7 +97,8 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
               ...commonResultStyle,
               backgroundColor: appTheme.palette.error.light,
               color: appTheme.palette.error.contrastText,
-            }}>
+            }}
+          >
             <ErrorOutlineIcon
               sx={{ marginRight: '0.5em', color: appTheme.palette.error.contrastText }}
             />
@@ -133,7 +135,8 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
               sx={{
                 justifyContent: 'space-between',
                 display: 'flex',
-              }}>
+              }}
+            >
               <Button
                 variant="text"
                 onClick={() => {
@@ -237,18 +240,21 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
           sx={{ ...gridStyle, display: 'inline-block', margin: '0 2em', marginBottom: '2em' }}
           size={{
             sm: 12,
-            md: 6
-          }}>
+            md: 6,
+          }}
+        >
           <Grid
             sx={{
               margin: '3em 0',
-            }}>
+            }}
+          >
             <Typography variant="h1">Oops, something went wrong...</Typography>
           </Grid>
           <Grid
             sx={{
               margin: '3em 0',
-            }}>
+            }}
+          >
             <Typography
               variant="caption"
               sx={{
@@ -265,8 +271,9 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
           sx={gridStyle}
           size={{
             sm: 12,
-            md: 5
-          }}>
+            md: 5,
+          }}
+        >
           <img
             src={errorImage}
             style={{

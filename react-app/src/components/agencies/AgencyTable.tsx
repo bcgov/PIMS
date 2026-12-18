@@ -1,8 +1,8 @@
-import React, { MutableRefObject, useContext, useMemo, useState } from 'react';
+import React, { RefObject, useContext, useMemo, useState } from 'react';
 import { CustomListSubheader, CustomMenuItem, FilterSearchDataGrid } from '../table/DataTable';
 import { Box, Chip, SxProps } from '@mui/material';
 import { GridApiCommunity } from '@mui/x-data-grid/internals';
-import { GridColDef, GridEventListener } from '@mui/x-data-grid';
+import { GridColDef, GridEventListener, ValueOptions } from '@mui/x-data-grid';
 import { dateFormatter } from '@/utilities/formatters';
 import { Agency } from '@/hooks/api/useAgencyApi';
 import usePimsApi from '@/hooks/usePimsApi';
@@ -32,7 +32,7 @@ const AgencyTable = (props: IAgencyTable) => {
       setTotalCount(0);
       snackbar.setMessageState({
         open: true,
-        text: error.message,
+        text: error instanceof Error ? error.message : 'Unknown Error',
         style: snackbar.styles.warning,
       });
       return [];
@@ -72,7 +72,7 @@ const AgencyTable = (props: IAgencyTable) => {
       headerName: 'Parent Agency',
       flex: 1,
       type: 'singleSelect',
-      valueOptions: agenciesForLookup,
+      valueOptions: agenciesForLookup as ValueOptions[],
     },
     {
       field: 'SendEmail',
@@ -117,7 +117,7 @@ const AgencyTable = (props: IAgencyTable) => {
     },
   ];
 
-  const selectPresetFilter = (value: string, ref: MutableRefObject<GridApiCommunity>) => {
+  const selectPresetFilter = (value: string, ref: RefObject<GridApiCommunity>) => {
     switch (value) {
       case 'Enabled':
         ref.current.setFilterModel({

@@ -23,7 +23,7 @@ import InfoIcon from '@mui/icons-material/Info';
 import { capitalizeFirstLetters } from '@/utilities/formatters';
 
 interface StatusPageTemplateProps {
-  blurb: JSX.Element;
+  blurb: React.JSX.Element;
 }
 const StatusPageTemplate = (props: StatusPageTemplateProps) => {
   const { blurb } = props;

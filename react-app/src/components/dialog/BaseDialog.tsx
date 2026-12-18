@@ -4,7 +4,7 @@ import React, { PropsWithChildren } from 'react';
 export interface IBaseDialog extends PropsWithChildren {
   open: boolean;
   title: string;
-  actions: JSX.Element;
+  actions: React.JSX.Element;
   dialogProps?: Omit<DialogProps, 'open'>;
 }
 

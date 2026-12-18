@@ -24,7 +24,7 @@ import PolygonQuery, { LeafletMultiPolygon } from '@/components/map/polygonQuery
 
 type ParcelMapProps = {
   height: string;
-  mapRef?: React.MutableRefObject<Map>;
+  mapRef?: React.RefObject<Map>;
   movable?: boolean;
   zoomable?: boolean;
   loadProperties?: boolean;
@@ -143,7 +143,7 @@ const ParcelMap = (props: ParcelMapProps) => {
   } = props;
 
   // To access map outside of MapContainer
-  const localMapRef = mapRef ?? useRef<Map>();
+  const localMapRef = mapRef ?? useRef<Map>(undefined);
 
   const deletionBroadcastChannel = useMemo(() => new BroadcastChannel('property'), []);
   useEffect(
@@ -311,7 +311,7 @@ const ParcelMap = (props: ParcelMapProps) => {
     }
   }, [properties]);
   // Reference to containing div to help centre cluster popups
-  const mapBoxRef = useRef<HTMLDivElement>();
+  const mapBoxRef = useRef<HTMLDivElement>(undefined);
 
   return (
     <Box height={height} display={'flex'} ref={mapBoxRef} position={'relative'}>

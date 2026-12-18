@@ -14,7 +14,8 @@ export const LeftGridColumn = (props: GridColumnProps) => (
       display: 'flex',
       alignItems: props.alignment ?? 'center',
     }}
-    size={props.size ?? 4}>
+    size={props.size ?? 4}
+  >
     {props.children}
   </Grid>
 );
@@ -25,7 +26,8 @@ export const RightGridColumn = (props: GridColumnProps) => (
       display: 'flex',
       alignItems: props.alignment ?? 'center',
     }}
-    size={props.size ?? 7}>
+    size={props.size ?? 7}
+  >
     {props.children ?? ''}
   </Grid>
 );

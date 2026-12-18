@@ -1,7 +1,7 @@
 import usePimsApi from '@/hooks/usePimsApi';
-import { GridColDef } from '@mui/x-data-grid';
+import { GridColDef, ValueOptions } from '@mui/x-data-grid';
 import { CustomListSubheader, CustomMenuItem, FilterSearchDataGrid } from '../table/DataTable';
-import React, { MutableRefObject, useContext, useMemo, useState } from 'react';
+import React, { RefObject, useContext, useMemo, useState } from 'react';
 import { dateFormatter, projectStatusChipFormatter } from '@/utilities/formatters';
 import { GridApiCommunity } from '@mui/x-data-grid/internals';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -62,7 +62,7 @@ const ProjectsTable = () => {
       headerName: 'Status',
       flex: 1,
       maxWidth: 250,
-      valueOptions: statusForFilter,
+      valueOptions: statusForFilter as ValueOptions[],
       type: 'singleSelect',
       renderCell: (params) => projectStatusChipFormatter(params.value ?? 'N/A'),
     },
@@ -71,7 +71,7 @@ const ProjectsTable = () => {
       headerName: 'Agency',
       flex: 1,
       type: 'singleSelect',
-      valueOptions: agenciesForFilter,
+      valueOptions: agenciesForFilter as ValueOptions[],
     },
     {
       field: 'NetBook',
@@ -103,7 +103,7 @@ const ProjectsTable = () => {
 
   const selectPresetFilter = (
     value: string | Record<string, any>,
-    ref: MutableRefObject<GridApiCommunity>,
+    ref: RefObject<GridApiCommunity>,
   ) => {
     switch (value) {
       case 'All Projects':

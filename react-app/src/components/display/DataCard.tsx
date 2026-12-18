@@ -18,7 +18,7 @@ type DataCardProps<T> = {
   title: string;
   loading?: boolean;
   onEdit: () => void;
-  customFormatter?: (key: keyof T, value: any) => string | JSX.Element | undefined;
+  customFormatter?: (key: keyof T, value: any) => string | React.JSX.Element | undefined;
   disableEdit?: boolean;
   titleTypographyProps?: TypographyProps;
   editButtonText?: string;

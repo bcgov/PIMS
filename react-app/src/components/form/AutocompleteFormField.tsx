@@ -14,7 +14,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 type AutocompleteFormProps = {
   name: string;
-  label: string | JSX.Element;
+  label: string | React.JSX.Element;
   required?: boolean;
   allowNestedIndent?: boolean;
   disableOptionsFunction?: (option: ISelectMenuItem) => boolean;
@@ -116,8 +116,9 @@ const AutocompleteFormField = (
           value={options.find((option) => option.value === getValues()[name]) ?? null}
           {...rest}
           slots={{
-            paper: CustomPaper
-          }} />
+            paper: CustomPaper,
+          }}
+        />
       )}
     />
   );

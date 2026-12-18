@@ -20,7 +20,7 @@ export interface ISelectMenuItem {
 
 interface ISelectInputProps {
   name: string;
-  label: string | JSX.Element;
+  label: string | React.JSX.Element;
   required: boolean;
   disabled?: boolean;
   options: ISelectMenuItem[];

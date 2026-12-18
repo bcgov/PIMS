@@ -1,8 +1,13 @@
-import React, { MutableRefObject, useContext, useMemo, useState } from 'react';
-import { CustomListSubheader, CustomMenuItem, FilterSearchDataGrid } from '../table/DataTable';
+import React, { RefObject, useContext, useMemo, useState } from 'react';
+import { CustomListSubheader, CustomMenuItem, FilterSearchDataGrid, DataSourceType} from '../table/DataTable';
 import { Box, SxProps, Tooltip, lighten, useTheme } from '@mui/material';
 import { GridApiCommunity } from '@mui/x-data-grid/internals';
-import { GridColDef, GridColumnHeaderTitle, GridEventListener } from '@mui/x-data-grid';
+import {
+  GridColDef,
+  GridColumnHeaderTitle,
+  GridEventListener,
+  ValueOptions,
+} from '@mui/x-data-grid';
 import { dateFormatter, pidFormatter, zeroPadPID } from '@/utilities/formatters';
 import { ClassificationInline } from './ClassificationIcon';
 import usePimsApi from '@/hooks/usePimsApi';
@@ -104,7 +109,7 @@ const PropertyTable = (props: IPropertyTable) => {
       headerName: 'Classification',
       flex: 1,
       minWidth: 200,
-      valueOptions: classificationForFilter,
+      valueOptions: classificationForFilter as ValueOptions[],
       type: 'singleSelect',
       renderHeader: (params) => {
         return (
@@ -143,8 +148,8 @@ const PropertyTable = (props: IPropertyTable) => {
       renderCell: (params) => {
         return (
           <ClassificationInline
-            color={classification[params.row.ClassificationId].textColor}
-            backgroundColor={classification[params.row.ClassificationId].bgColor}
+            color={classification[params.row.ClassificationId as keyof typeof classification].textColor}
+            backgroundColor={classification[params.row.ClassificationId as keyof typeof classification].bgColor}
             title={params.row.Classification ?? ''}
           />
         );
@@ -156,7 +161,7 @@ const PropertyTable = (props: IPropertyTable) => {
       type: 'singleSelect',
       flex: 1,
       maxWidth: 200,
-      valueOptions: projectStatusesForFilter,
+      valueOptions: projectStatusesForFilter as ValueOptions[],
     },
     {
       field: 'PID',
@@ -174,7 +179,7 @@ const PropertyTable = (props: IPropertyTable) => {
       headerName: 'Agency',
       flex: 1,
       type: 'singleSelect',
-      valueOptions: agenciesForFilter,
+      valueOptions: agenciesForFilter as ValueOptions[],
     },
     {
       field: 'Address',
@@ -186,7 +191,7 @@ const PropertyTable = (props: IPropertyTable) => {
       headerName: 'Administrative Area',
       flex: 1,
       type: 'singleSelect',
-      valueOptions: adminAreasForFilter,
+      valueOptions: adminAreasForFilter as ValueOptions[],
     },
     {
       field: 'LandArea',
@@ -204,7 +209,7 @@ const PropertyTable = (props: IPropertyTable) => {
     },
   ];
 
-  const selectPresetFilter = (value: string, ref: MutableRefObject<GridApiCommunity>) => {
+  const selectPresetFilter = (value: string, ref: RefObject<GridApiCommunity>) => {
     switch (value) {
       case 'All Properties':
         ref.current.setFilterModel({ items: [] });
@@ -284,7 +289,7 @@ const PropertyTable = (props: IPropertyTable) => {
       <Box height={'calc(100vh - 180px)'}>
         <FilterSearchDataGrid
           name="properties"
-          dataSource={handleDataChange}
+          dataSource={handleDataChange as DataSourceType}
           excelDataSource={api.properties.getPropertiesForExcelExport}
           onPresetFilterChange={selectPresetFilter}
           getRowId={(row) => `${row.Id}_${row.PropertyType}`}

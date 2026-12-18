@@ -36,7 +36,7 @@ import { BannerContext } from '@/contexts/bannerContext';
 
 interface MapSidebarProps {
   properties: PropertyGeo[];
-  map: React.MutableRefObject<Map>;
+  map: React.RefObject<Map>;
   filter: MapFilter;
   setFilter: Dispatch<SetStateAction<MapFilter>>;
   sidebarOpen: boolean;

@@ -2,7 +2,7 @@ import { footerCopyright } from '@/constants/strings';
 import { Box, Link, Toolbar, Typography, useTheme } from '@mui/material';
 import React from 'react';
 
-const Footer = (): JSX.Element => {
+const Footer = (): React.JSX.Element => {
   const theme = useTheme();
   return (
     <footer>
