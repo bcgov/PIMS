@@ -54,7 +54,7 @@ export const SSOContext = createContext<SSOContextValue | undefined>(undefined);
 export const SSOProvider: React.FC<React.PropsWithChildren> = ({ children }) => {
   const [state, setState] = useState<SSOState>({});
   const [isLoggingIn, setIsLoggingIn] = useState(true);
-  const refreshTimer = useRef<ReturnType<typeof setTimeout>>();
+  const refreshTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const initialized = useRef(false);
   const navigate = useNavigate();
 

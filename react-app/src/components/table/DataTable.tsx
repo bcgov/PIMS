@@ -1,5 +1,5 @@
 import React, {
-  MutableRefObject,
+  RefObject,
   PropsWithChildren,
   useEffect,
   useMemo,
@@ -43,7 +43,7 @@ import FilterAltOffIcon from '@mui/icons-material/FilterAltOff';
 import DownloadIcon from '@mui/icons-material/Download';
 import AddIcon from '@mui/icons-material/Add';
 import { GridApiCommunity } from '@mui/x-data-grid/internals';
-import { GridInitialStateCommunity } from '@mui/x-data-grid/models/gridStateCommunity';
+import { GridInitialState } from '@mui/x-data-grid';
 import CircularProgress from '@mui/material/CircularProgress';
 import { CommonFiltering } from '@/interfaces/ICommonFiltering';
 import { useSearchParams } from 'react-router-dom';
@@ -53,7 +53,7 @@ import { SnackBarContext } from '@/contexts/snackbarContext';
 
 type RenderCellParams = GridRenderCellParams<any, any, any, GridTreeNodeWithRender>;
 
-const NoRowsOverlay = (): JSX.Element => {
+const NoRowsOverlay = (): React.JSX.Element => {
   return (
     <GridOverlay sx={{ height: '100%' }}>
       <Typography>No rows to display.</Typography>
@@ -184,17 +184,17 @@ type FilterSearchDataGridProps = {
   dataSource?: (filter: CommonFiltering, signal: AbortSignal) => Promise<any[]>;
   excelDataSource?: (filter: CommonFiltering, signal: AbortSignal) => Promise<any[]>;
   tableOperationMode: 'client' | 'server';
-  onPresetFilterChange: (value: string, ref: MutableRefObject<GridApiCommunity>) => void;
+  onPresetFilterChange: (value: string, ref: RefObject<GridApiCommunity>) => void;
   onAddButtonClick?: React.MouseEventHandler<HTMLButtonElement>;
   rowCountProp?: number;
   defaultFilter: string;
-  presetFilterSelectOptions: JSX.Element[];
+  presetFilterSelectOptions: React.JSX.Element[];
   tableHeader: string;
   excelTitle: string;
   customExcelMap?: (data: unknown[]) => Record<string, unknown>[];
   addTooltip: string;
   name: string;
-  initialState?: GridInitialStateCommunity;
+  initialState?: GridInitialState;
 } & DataGridProps;
 
 export const FilterSearchDataGrid = (props: FilterSearchDataGridProps) => {
@@ -209,7 +209,7 @@ export const FilterSearchDataGrid = (props: FilterSearchDataGridProps) => {
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [dataSourceLoading, setDataSourceLoading] = useState<boolean>(false);
   const tableApiRef = useGridApiRef(); // Ref to MUI DataGrid
-  const previousController = useRef<AbortController>();
+  const previousController = useRef<AbortController>(undefined);
   const snackbar = useContext(SnackBarContext);
 
   interface ITableModelCollection {

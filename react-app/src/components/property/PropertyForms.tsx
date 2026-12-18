@@ -61,7 +61,7 @@ export const GeneralInformationForm = (props: IGeneralInformationForm) => {
     }
   }, [formContext]);
 
-  const previousController = useRef<AbortController>();
+  const previousController = useRef<AbortController>(undefined);
   const onAddressInputChange = (_event: any, value: string) => {
     if (value && !addressOptions.find((a) => a.fullAddress === value)) {
       if (previousController.current) {
@@ -94,7 +94,7 @@ export const GeneralInformationForm = (props: IGeneralInformationForm) => {
   // check for a valid postal code
   const postalRegex = /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z][ ]?\d[ABCEGHJ-NPRSTV-Z]\d$/i;
 
-  const map = useRef<Map>();
+  const map = useRef<Map>(undefined);
   const position = formContext.watch('Location');
   const updateLocation = (latlng: LatLng) => {
     formContext.setValue('Location', { x: latlng.lng, y: latlng.lat }); //Technically, longitude is x and latitude is y...
