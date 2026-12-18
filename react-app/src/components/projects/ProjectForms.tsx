@@ -26,7 +26,7 @@ export const ProjectGeneralInfoForm = (props: IProjectGeneralInfoForm) => {
 
   return (
     <Grid mt={'1rem'} spacing={2} container>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <AutocompleteFormField
           required
           disabled={!canEdit}
@@ -35,7 +35,7 @@ export const ProjectGeneralInfoForm = (props: IProjectGeneralInfoForm) => {
           label={'Status'}
         />
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <TextFormField
           disabled
           required
@@ -44,10 +44,10 @@ export const ProjectGeneralInfoForm = (props: IProjectGeneralInfoForm) => {
           label={'Project Number'}
         />
       </Grid>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextFormField required fullWidth name={'Name'} label={'Name'} />
       </Grid>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <AutocompleteFormField
           name={'TierLevelId'}
           label={'Assign Tier'}
@@ -61,12 +61,12 @@ export const ProjectGeneralInfoForm = (props: IProjectGeneralInfoForm) => {
           }
         />
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <TextFormField fullWidth multiline name={'Description'} label={'Description'} minRows={3} />
       </Grid>
       {canEdit && (
         <>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <AutocompleteFormField
               name={'AgencyId'}
               label={'Agency'}
@@ -74,7 +74,7 @@ export const ProjectGeneralInfoForm = (props: IProjectGeneralInfoForm) => {
               allowNestedIndent
             />
           </Grid>
-          <Grid item xs={4}>
+          <Grid size={4}>
             <AutocompleteFormField
               fullWidth
               name={'ReportedFiscalYear'}
@@ -86,7 +86,7 @@ export const ProjectGeneralInfoForm = (props: IProjectGeneralInfoForm) => {
               }))}
             />
           </Grid>
-          <Grid item xs={4}>
+          <Grid size={4}>
             <AutocompleteFormField
               fullWidth
               name={'ActualFiscalYear'}
@@ -100,7 +100,7 @@ export const ProjectGeneralInfoForm = (props: IProjectGeneralInfoForm) => {
               }))}
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <AutocompleteFormField
               name={'RiskId'}
               label={
@@ -130,7 +130,7 @@ export const ProjectGeneralInfoForm = (props: IProjectGeneralInfoForm) => {
 export const ProjectFinancialInfoForm = () => {
   return (
     <Grid mt={'1rem'} spacing={2} container>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextFormField
           InputProps={{
             startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -148,7 +148,7 @@ export const ProjectFinancialInfoForm = () => {
           required
         />
       </Grid>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextFormField
           InputProps={{
             startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -166,7 +166,7 @@ export const ProjectFinancialInfoForm = () => {
           required
         />
       </Grid>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextFormField
           InputProps={{
             startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -184,7 +184,7 @@ export const ProjectFinancialInfoForm = () => {
           required
         />
       </Grid>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextFormField
           InputProps={{
             startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -195,7 +195,7 @@ export const ProjectFinancialInfoForm = () => {
           label={'Appraised value'}
         />
       </Grid>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextFormField
           InputProps={{
             startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -206,7 +206,7 @@ export const ProjectFinancialInfoForm = () => {
           label={'Estimated sales cost'}
         />
       </Grid>
-      <Grid item xs={6}>
+      <Grid size={6}>
         <TextFormField
           InputProps={{
             startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -227,14 +227,14 @@ export const ProjectDocumentationForm = () => {
       <Typography variant="h5">Documentation</Typography>
       <Grid mt={'1rem'} spacing={2} container>
         {/* <Grid container spacing={2}></Grid> */}
-        <Grid item xs={12}>
+        <Grid size={12}>
           <SingleSelectBoxFormField
             name={'Tasks.surplusDeclarationReadiness'}
             label={'Surplus declaration & readiness checklist document emailed to SRES.'}
             required
           />
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <SingleSelectBoxFormField
             name={'Tasks.tripleBottomLine'}
             label={'Triple bottom line document emailed to SRES or Project is in Tier 1'}
@@ -242,7 +242,7 @@ export const ProjectDocumentationForm = () => {
           />
         </Grid>
         <Typography variant="h5">Approval</Typography>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <SingleSelectBoxFormField
             name={'Approval'}
             label={

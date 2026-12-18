@@ -202,13 +202,13 @@ const AgencyDetail = ({ onClose }: IAgencyDetail) => {
       >
         <FormProvider {...agencyFormMethods}>
           <Grid mt={'1rem'} spacing={2} container>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextFormField required fullWidth name={'Name'} label={'Name'} />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextFormField required fullWidth name={'Code'} label={'Code'} />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextFormField
                 fullWidth
                 multiline
@@ -217,7 +217,7 @@ const AgencyDetail = ({ onClose }: IAgencyDetail) => {
                 minRows={3}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <AutocompleteFormField
                 name={'ParentId'}
                 label={'Parent Agency'}
@@ -244,7 +244,7 @@ const AgencyDetail = ({ onClose }: IAgencyDetail) => {
                 <></>
               )}
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <SingleSelectBoxFormField name={'IsDisabled'} label={'Is Disabled'} />
             </Grid>
           </Grid>
@@ -284,13 +284,13 @@ const AgencyDetail = ({ onClose }: IAgencyDetail) => {
       >
         <FormProvider {...notificationsFormMethods}>
           <Grid minWidth={'30rem'} mt={1} spacing={2} container>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <SingleSelectBoxFormField name={'SendEmail'} label={'Enable Email Notifications'} />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <EmailChipFormField name={'To'} label={'To'} />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <EmailChipFormField name={'CC'} label={'CC'} />
             </Grid>
           </Grid>

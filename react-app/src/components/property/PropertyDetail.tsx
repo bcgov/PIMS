@@ -134,7 +134,7 @@ const PropertyDetail = (props: IPropertyDetail) => {
   }, [parcel, building]);
 
   const classification = useClassificationStyle();
-  const map = useRef<Map>();
+  const map = useRef<Map>(undefined);
   useEffect(() => {
     if (building?.parsedBody?.Location || parcel?.parsedBody?.Location) {
       if (building) {

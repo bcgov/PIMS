@@ -1,5 +1,5 @@
-import React, { MutableRefObject, useContext, useMemo, useState } from 'react';
-import { GridColDef } from '@mui/x-data-grid';
+import React, { RefObject, useContext, useMemo, useState } from 'react';
+import { GridColDef, ValueOptions } from '@mui/x-data-grid';
 import { CustomListSubheader, CustomMenuItem, FilterSearchDataGrid } from '../table/DataTable';
 import usePimsApi from '@/hooks/usePimsApi';
 import { dateFormatter } from '@/utilities/formatters';
@@ -31,7 +31,7 @@ const AdministrativeAreasTable = () => {
       setTotalCount(0);
       snackbar.setMessageState({
         open: true,
-        text: error.message,
+        text: error instanceof Error ? error.message : 'Unknown Error',
         style: snackbar.styles.warning,
       });
       return [];
@@ -57,7 +57,7 @@ const AdministrativeAreasTable = () => {
       headerName: 'Regional District',
       flex: 1,
       type: 'singleSelect',
-      valueOptions: regionalDistrictForFilter,
+      valueOptions: regionalDistrictForFilter as ValueOptions[],
     },
     {
       field: 'IsDisabled',
@@ -74,7 +74,7 @@ const AdministrativeAreasTable = () => {
     },
   ];
 
-  const selectPresetFilter = (value: string, ref: MutableRefObject<GridApiCommunity>) => {
+  const selectPresetFilter = (value: string, ref: RefObject<GridApiCommunity>) => {
     switch (value) {
       case 'Enabled':
         ref.current.setFilterModel({

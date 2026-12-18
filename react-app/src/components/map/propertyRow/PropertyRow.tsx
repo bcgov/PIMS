@@ -48,7 +48,7 @@ const PropertyRow = (props: PropertyRowProps) => {
       }}
     >
       <Grid container width={'100%'} padding={'1em'}>
-        <Grid item xs={3} display={'flex'} alignItems={'center'} justifyContent={'center'}>
+        <Grid display={'flex'} alignItems={'center'} justifyContent={'center'} size={3}>
           <ClassificationIcon
             iconType={propertyType}
             textColor={theme.palette.white.main}
@@ -57,7 +57,7 @@ const PropertyRow = (props: PropertyRowProps) => {
             badgeScale={1}
           />
         </Grid>
-        <Grid item xs={9}>
+        <Grid size={9}>
           <Typography color={theme.palette.blue.main} fontSize={'0.8em'} fontWeight={'bold'}>
             {title}
           </Typography>

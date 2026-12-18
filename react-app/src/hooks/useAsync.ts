@@ -15,7 +15,7 @@ export type AsyncFunction<AFArgs extends any[], AFResponse> = (
 const useAsync = <AFArgs extends any[], AFResponse>(
   asyncFunction: AsyncFunction<AFArgs, AFResponse>,
 ): AsyncFunction<AFArgs, AFResponse> => {
-  const promiseResponse = useRef<Promise<AFResponse>>();
+  const promiseResponse = useRef<Promise<AFResponse>>(undefined);
   const isPending = useRef(false);
   const asyncFunctionWrapper: AsyncFunction<AFArgs, AFResponse> = async (...args) => {
     //This evaluation is the crux of it. If we already have a reference to the async function

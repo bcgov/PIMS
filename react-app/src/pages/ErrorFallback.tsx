@@ -19,7 +19,7 @@ import { FetchResponse } from '@/hooks/useFetch';
  * @param {Object} props - The component props.
  * @param {Error} props.error - The error object that caused the fallback.
  * @param {Function} props.resetErrorBoundary - A function to reset the error boundary and retry the render.
- * @returns {JSX.Element} The rendered error fallback component.
+ * @returns {React.JSX.Element} The rendered error fallback component.
  */
 const ErrorFallback = ({ error, resetErrorBoundary }) => {
   // Call resetErrorBoundary() to reset the error boundary and retry the render.
@@ -70,7 +70,6 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
         }, 3000);
         return (
           <Grid
-            item
             sx={{
               ...commonResultStyle,
               backgroundColor: appTheme.palette.success.light,
@@ -94,7 +93,6 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
         }, 3000);
         return (
           <Grid
-            item
             sx={{
               ...commonResultStyle,
               backgroundColor: appTheme.palette.error.light,
@@ -118,7 +116,7 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
       case 'report':
         return (
           <>
-            <Grid item>
+            <Grid>
               <TextField
                 value={text}
                 multiline
@@ -134,7 +132,6 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
               ></TextField>
             </Grid>
             <Grid
-              item
               sx={{
                 justifyContent: 'space-between',
                 display: 'flex',
@@ -187,7 +184,7 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
         );
       default:
         return (
-          <Grid item>
+          <Grid>
             <Button
               variant="contained"
               onClick={() => {
@@ -239,14 +236,14 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
         }}
       >
         <Grid
-          item
           container
-          sm={12}
-          md={6}
           sx={{ ...gridStyle, display: 'inline-block', margin: '0 2em', marginBottom: '2em' }}
+          size={{
+            sm: 12,
+            md: 6,
+          }}
         >
           <Grid
-            item
             sx={{
               margin: '3em 0',
             }}
@@ -254,7 +251,6 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
             <Typography variant="h1">Oops, something went wrong...</Typography>
           </Grid>
           <Grid
-            item
             sx={{
               margin: '3em 0',
             }}
@@ -271,7 +267,13 @@ const ErrorFallback = ({ error, resetErrorBoundary }) => {
           </Grid>
           {getElement()}
         </Grid>
-        <Grid item sm={12} md={5} sx={gridStyle}>
+        <Grid
+          sx={gridStyle}
+          size={{
+            sm: 12,
+            md: 5,
+          }}
+        >
           <img
             src={errorImage}
             style={{

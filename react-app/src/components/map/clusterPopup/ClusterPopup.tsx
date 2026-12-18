@@ -110,7 +110,7 @@ const ClusterPopup = (props: ClusterPopupProps) => {
     }
   }, [popupState.pageIndex]);
 
-  const popupRef = useRef<HTMLDivElement>();
+  const popupRef = useRef<HTMLDivElement>(undefined);
   return (
     <Box
       id={'clusterPopup'}
@@ -134,7 +134,7 @@ const ClusterPopup = (props: ClusterPopupProps) => {
       }
     >
       <Grid container minHeight={40} sx={{ backgroundColor: 'rgb(221,221,221)' }}>
-        <Grid item xs={12} display={'flex'} justifyContent={'center'} alignItems={'center'}>
+        <Grid display={'flex'} justifyContent={'center'} alignItems={'center'} size={12}>
           <IconButton
             size="small"
             onClick={() => {

@@ -2,7 +2,7 @@ import React, { useContext, useMemo } from 'react';
 import { FilterSearchDataGrid } from '@/components/table/DataTable';
 import { Box, SxProps, useTheme, ListSubheader, MenuItem } from '@mui/material';
 import { GridColDef, GridComparatorFn, GridEventListener } from '@mui/x-data-grid';
-import { MutableRefObject, PropsWithChildren, useEffect, useState } from 'react';
+import { RefObject, PropsWithChildren, useEffect, useState } from 'react';
 import useSSO from '@/hooks/useSSO';
 import { IUser } from '@/interfaces/IUser';
 import { dateFormatter, statusChipFormatter } from '@/utilities/formatters';
@@ -98,7 +98,7 @@ const UsersTable = (props: IUsersTable) => {
   }, [lookup.data]);
 
   // Sets the preset filter based on the select input
-  const selectPresetFilter = (value: string, ref: MutableRefObject<GridApiCommunity>) => {
+  const selectPresetFilter = (value: string, ref: RefObject<GridApiCommunity>) => {
     // Clear the quick search contents
 
     switch (value) {

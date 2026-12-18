@@ -1,8 +1,8 @@
-import { createTheme } from '@mui/material';
+import { createTheme } from '@mui/material/styles';
 import '@bcgov/bc-sans/css/BC_Sans.css';
 import type {} from '@mui/x-data-grid/themeAugmentation';
 
-declare module '@mui/material/styles/createPalette' {
+declare module '@mui/material/styles' {
   interface Palette {
     gold: Palette['primary'];
     blue: Palette['primary'];

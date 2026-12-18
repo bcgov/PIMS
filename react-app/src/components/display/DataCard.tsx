@@ -18,7 +18,7 @@ type DataCardProps<T> = {
   title: string;
   loading?: boolean;
   onEdit: () => void;
-  customFormatter?: (key: keyof T, value: any) => string | JSX.Element | undefined;
+  customFormatter?: (key: keyof T, value: any) => string | React.JSX.Element | undefined;
   disableEdit?: boolean;
   titleTypographyProps?: TypographyProps;
   editButtonText?: string;
@@ -55,12 +55,12 @@ const DataCard = <T,>(props: DataCardProps<T>) => {
       return Object.keys(values).map((key, idx) => (
         <React.Fragment key={`card-data-fragment-${idx}-${key}`}>
           <Grid container display={'flex'} flexDirection={'row'}>
-            <Grid item xs={3}>
+            <Grid size={3}>
               <Typography width={'150px'} fontWeight={'bold'}>
                 {columnNameFormatter(key)}
               </Typography>
             </Grid>
-            <Grid item xs={9}>
+            <Grid size={9}>
               {loading ? <Skeleton /> : defaultFormatter(key as keyof T, values[key])}
             </Grid>
           </Grid>

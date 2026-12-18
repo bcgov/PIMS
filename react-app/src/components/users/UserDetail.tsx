@@ -196,10 +196,10 @@ const UserDetail = ({ onClose }: IUserDetail) => {
       >
         <FormProvider {...profileFormMethods}>
           <Grid mt={'1rem'} spacing={2} container>
-            <Grid item xs={6}>
+            <Grid size={6}>
               <TextFormField fullWidth name={'Provider'} label={'Provider'} disabled />
             </Grid>
-            <Grid item xs={6}>
+            <Grid size={6}>
               <TextFormField
                 required
                 fullWidth
@@ -210,13 +210,13 @@ const UserDetail = ({ onClose }: IUserDetail) => {
                 }}
               />
             </Grid>
-            <Grid item xs={6}>
+            <Grid size={6}>
               <TextFormField required fullWidth name={'FirstName'} label={'First Name'} />
             </Grid>
-            <Grid item xs={6}>
+            <Grid size={6}>
               <TextFormField required fullWidth name={'LastName'} label={'Last Name'} />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <AutocompleteFormField
                 allowNestedIndent
                 name={'AgencyId'}
@@ -225,7 +225,7 @@ const UserDetail = ({ onClose }: IUserDetail) => {
                 disableClearable={false}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextFormField name={'Position'} fullWidth label={'Position'} />
             </Grid>
           </Grid>
@@ -253,7 +253,7 @@ const UserDetail = ({ onClose }: IUserDetail) => {
       >
         <FormProvider {...statusFormMethods}>
           <Grid minWidth={'30rem'} mt={1} spacing={2} container>
-            <Grid item xs={6}>
+            <Grid size={6}>
               <AutocompleteFormField
                 name={'Status'}
                 label={'Status'}
@@ -266,7 +266,7 @@ const UserDetail = ({ onClose }: IUserDetail) => {
                 ]}
               />
             </Grid>
-            <Grid item xs={6}>
+            <Grid size={6}>
               <AutocompleteFormField name={'Role'} label={'Role'} options={rolesOptions} />
             </Grid>
           </Grid>

@@ -260,7 +260,7 @@ export const ProjectGeneralInfoDialog = (props: IProjectGeneralInfoDialog) => {
             </Typography>
             <Grid container spacing={2}>
               {statusTypes.MonetaryTypes?.map((mon, idx) => (
-                <Grid item xs={6} key={`mon-grid-${idx}`}>
+                <Grid key={`mon-grid-${idx}`} size={6}>
                   <TextFormField
                     InputProps={{
                       startAdornment: <InputAdornment position="start">$</InputAdornment>,
@@ -283,7 +283,7 @@ export const ProjectGeneralInfoDialog = (props: IProjectGeneralInfoDialog) => {
             </Typography>
             <Grid container spacing={2}>
               {statusTypes.TimestampTypes?.map((ts, idx) => (
-                <Grid key={`ts-grid-${idx}`} item xs={6}>
+                <Grid key={`ts-grid-${idx}`} size={6}>
                   <DateFormField
                     key={`${ts.Id}-${idx}`}
                     name={`Timestamps.${idx}.Date`}

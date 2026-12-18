@@ -92,7 +92,6 @@ export const AgencySimpleTable = (props: IAgencySimpleTable) => {
   return (
     <DataGrid
       getRowId={(row) => row.Id}
-      autoHeight
       hideFooter
       disableRowSelectionOnClick
       columns={[...columns, ...(props.additionalColumns ?? [])]}
@@ -101,6 +100,7 @@ export const AgencySimpleTable = (props: IAgencySimpleTable) => {
         '& .MuiDataGrid-row:hover': {
           backgroundColor: 'transparent',
         },
+        display: 'flex',
       }}
       rows={props.rows}
       {...props.dataGridProps}
@@ -161,15 +161,19 @@ const AgencySearchTable = (props: IAgencySearchTable) => {
             onBlur={() => {
               setAutoCompleteVal(null);
             }}
-            InputProps={{
-              ...params.InputProps,
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search />
-                </InputAdornment>
-              ),
-            }}
             label={'Search by any keyword...'}
+            slotProps={{
+              ...params.slotProps,
+
+              input: {
+                ...params.slotProps.input,
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search />
+                  </InputAdornment>
+                ),
+              },
+            }}
           />
         )}
       />

@@ -125,6 +125,7 @@ const ProjectNotificationsTable = (props: ProjectNotificationsTableProps) => {
           '& .MuiDataGrid-columnHeaders': {
             borderBottom: 'none',
           },
+          display: 'flex',
           '& div div div div >.MuiDataGrid-cell': {
             borderBottom: 'none',
             borderTop: '1px solid rgba(224, 224, 224, 1)',

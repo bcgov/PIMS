@@ -23,7 +23,7 @@ import InfoIcon from '@mui/icons-material/Info';
 import { capitalizeFirstLetters } from '@/utilities/formatters';
 
 interface StatusPageTemplateProps {
-  blurb: JSX.Element;
+  blurb: React.JSX.Element;
 }
 const StatusPageTemplate = (props: StatusPageTemplateProps) => {
   const { blurb } = props;
@@ -96,10 +96,10 @@ const RequestForm = ({ submitHandler }: { submitHandler: (d: any) => void }) => 
     <>
       <FormProvider {...formMethods}>
         <Grid spacing={2} container>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField fullWidth name={'Provider'} label={'Provider'} disabled />
           </Grid>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField
               fullWidth
               name={'Email'}
@@ -120,13 +120,13 @@ const RequestForm = ({ submitHandler }: { submitHandler: (d: any) => void }) => 
               }}
             />
           </Grid>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField fullWidth name={'FirstName'} label={'First name'} disabled required />
           </Grid>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <TextFormField name={'LastName'} fullWidth label={'Last name'} disabled required />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <AutocompleteFormField
               required
               allowNestedIndent
@@ -135,10 +135,10 @@ const RequestForm = ({ submitHandler }: { submitHandler: (d: any) => void }) => 
               options={agencyOptions ?? []}
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextFormField name={'Position'} fullWidth label={'Your position'} />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextFormField
               name={'Note'}
               multiline
