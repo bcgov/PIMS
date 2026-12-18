@@ -1,7 +1,7 @@
 import type { JestConfigWithTsJest } from 'ts-jest';
 import { pathsToModuleNameMapper } from 'ts-jest';
-import tsconfig from './tsconfig.json' with { type: 'json'};
-const { compilerOptions } = tsconfig; 
+import tsconfig from './tsconfig.json' with { type: 'json' };
+const { compilerOptions } = tsconfig;
 
 const jestConfig: JestConfigWithTsJest = {
   testEnvironment: 'jsdom',
